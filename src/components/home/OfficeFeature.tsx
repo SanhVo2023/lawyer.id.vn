@@ -55,7 +55,7 @@ export default function OfficeFeature() {
                 </span>
               </div>
               <p className="text-sm leading-relaxed text-white/80">
-                Premier international legal practice in Ho Chi Minh City since 2015.
+                International legal practice serving foreign clients in Ho Chi Minh City.
               </p>
             </motion.div>
           </motion.div>

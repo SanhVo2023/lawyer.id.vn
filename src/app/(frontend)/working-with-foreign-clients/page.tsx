@@ -10,7 +10,7 @@ import { generatePageMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata'
 import { IMAGES } from '@/lib/images'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'Working with Foreign Clients — Henry Vo | International Lawyer in Vietnam',
+  title: 'Working with Foreign Clients',
   description: 'What to expect when hiring a lawyer in Vietnam. Learn about the process, fees, communication, timelines, and how to prepare for your first consultation.',
   path: '/working-with-foreign-clients',
 })

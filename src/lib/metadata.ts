@@ -30,7 +30,7 @@ export function generatePageMetadata({
       title,
       description,
       url,
-      siteName: 'Henry Vo - International Lawyer in Vietnam',
+      siteName: 'Henry Vo - Vietnamese Lawyer for International Clients',
       locale: 'en_US',
       type: 'website',
       images: [{ url: finalOgImage, width: 1200, height: 630 }],

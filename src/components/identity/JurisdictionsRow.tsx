@@ -3,7 +3,7 @@ import { IDENTITY } from '@/data/identity'
 interface JurisdictionsRowProps {
   /** When `true`, optimised for placement on dark background. */
   light?: boolean
-  /** Show the small "Practices at" eyebrow above the row. */
+  /** Show the small "Experience with" eyebrow above the row. */
   showLabel?: boolean
   className?: string
 }
@@ -22,7 +22,7 @@ export default function JurisdictionsRow({
     <div className={className}>
       {showLabel && (
         <div className={`mb-3 text-[10px] uppercase tracking-[0.25em] font-medium font-[family-name:var(--font-inter)] ${labelColor}`}>
-          Practices at
+          Experience with
         </div>
       )}
       <div className="flex flex-wrap gap-2">

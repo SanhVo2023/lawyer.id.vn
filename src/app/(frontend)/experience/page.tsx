@@ -8,7 +8,7 @@ import { generatePageMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata'
 import { casesData } from '@/data/experience'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'Representative Experience — Henry Vo | International Lawyer in Vietnam',
+  title: 'Representative Experience',
   description: 'Selected international matters handled by Henry Vo: contract disputes, international divorce, joint ventures, arbitration, and criminal defense involving foreign clients in Vietnam.',
   path: '/experience',
 })

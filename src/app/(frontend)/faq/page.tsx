@@ -7,7 +7,7 @@ import ContactCTA from '@/components/ContactCTA'
 import { generatePageMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'Frequently Asked Questions — Henry Vo | International Lawyer in Vietnam',
+  title: 'Frequently Asked Questions',
   description: 'Common questions from foreign clients about hiring a lawyer in Vietnam, legal fees, property rights, divorce, starting a business, and more.',
   path: '/faq',
 })

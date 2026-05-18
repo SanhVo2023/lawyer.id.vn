@@ -63,7 +63,7 @@ export default function Footer() {
                 HENRY VO
               </span>
               <span className="font-[family-name:var(--font-inter)] text-[10px] uppercase tracking-[0.3em] text-accent/70 mt-1">
-                International Lawyer in Vietnam
+                Vietnamese Lawyer for International Clients
               </span>
             </div>
             <p className="mt-6 text-sm leading-relaxed text-white/60">
@@ -202,7 +202,8 @@ export default function Footer() {
                     alt={a.alt}
                     width={160}
                     height={80}
-                    className="max-h-20 w-auto object-contain opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+                    style={{ height: 'auto', width: 'auto' }}
+                    className="max-h-20 max-w-full object-contain opacity-80 group-hover:opacity-100 transition-opacity duration-300"
                   />
                 </div>
               )

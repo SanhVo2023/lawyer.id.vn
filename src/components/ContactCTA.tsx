@@ -77,7 +77,7 @@ export default function ContactCTA({
           transition={{ duration: 0.5, delay: 0.5 }}
           className="mt-6 text-xs text-white/40 font-[family-name:var(--font-inter)]"
         >
-          Office Hours: Mon-Fri, 8:00 AM - 5:00 PM (GMT+7, Indochina Time)
+          Office Hours: Mon-Fri, 8:30 AM - 6:00 PM (GMT+7, Indochina Time)
         </motion.p>
       </div>
     </section>

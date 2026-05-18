@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = practiceAreasData[slug]
   if (!data) return {}
   return generatePageMetadata({
-    title: `${data.title} — Henry Vo | International Lawyer in Vietnam`,
+    title: data.title,
     description: data.metaDescription,
     path: `/practice-areas/${slug}`,
   })

@@ -5,7 +5,7 @@ import { useRef } from 'react'
 import StatCounter from '@/components/ui/StatCounter'
 
 const stats = [
-  { value: 15, label: 'Years of Experience', suffix: '+' },
+  { value: 20, label: 'Years of Experience', suffix: '+' },
   { value: 500, label: 'Cases Handled', suffix: '+' },
   { value: 20, label: 'Countries Served', suffix: '+' },
   { value: 100, label: 'International Matters', suffix: '+' },

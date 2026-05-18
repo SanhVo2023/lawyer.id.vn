@@ -7,7 +7,7 @@ import ContactCTA from '@/components/ContactCTA'
 import { generatePageMetadata, generateBreadcrumbJsonLd, generateLegalServiceJsonLd } from '@/lib/metadata'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'Practice Areas — Henry Vo | International Lawyer in Vietnam',
+  title: 'Practice Areas',
   description: 'Comprehensive legal services for foreign clients in Vietnam: civil litigation, land & property, family law, corporate law, labor disputes, criminal defense, and international arbitration.',
   path: '/practice-areas',
 })

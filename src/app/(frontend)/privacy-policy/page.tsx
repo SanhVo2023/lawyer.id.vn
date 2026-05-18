@@ -4,7 +4,7 @@ import Breadcrumb from '@/components/layout/Breadcrumb'
 import { generatePageMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'Privacy Policy — Henry Vo | International Lawyer in Vietnam',
+  title: 'Privacy Policy',
   description: 'Privacy policy for lawyer.id.vn. How we collect, use, and protect your personal data, including GDPR considerations for European visitors.',
   path: '/privacy-policy',
 })

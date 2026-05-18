@@ -415,23 +415,23 @@ export default function AboutPage() {
 
               <div className="mt-8 space-y-5 text-text-secondary leading-relaxed">
                 <p>
-                  My practice now serves clients from over twenty countries — Fortune 500
-                  multinationals, family-owned manufacturers, expat individuals, and the
-                  foreign law firms that retain me as their local counsel of choice.
+                  The practice now serves clients from over twenty countries — Fortune
+                  500 multinationals, family-owned manufacturers, expatriate individuals,
+                  and foreign law firms seeking reliable Vietnamese counsel.
                 </p>
                 <p>
                   Working internationally means more than speaking English well. It means
                   coordinating with foreign counsel across time zones, managing the
                   legalisation and translation of evidence across jurisdictions, and
-                  understanding when a U.S. client&apos;s instinct differs from a Korean
-                  client&apos;s instinct from a German client&apos;s instinct — and
-                  translating Vietnamese procedure into something that makes sense to each
-                  of them.
+                  understanding how a U.S. client&apos;s approach differs from a Korean
+                  client&apos;s from a German client&apos;s — and translating Vietnamese
+                  procedure into terms that make sense to each.
                 </p>
                 <p>
-                  It also means being directly available. International matters do not wait
-                  for office hours. WhatsApp, email, video calls — whatever channel works
-                  for the client&apos;s context, I respond personally and within 24 hours.
+                  It also means being directly available. International matters do not
+                  wait for office hours. WhatsApp, email, video calls — communication
+                  is arranged through whatever channel works for the client&apos;s
+                  context, with the support of an English-speaking team.
                 </p>
               </div>
 
@@ -488,21 +488,21 @@ export default function AboutPage() {
 
               <div className="mt-8 space-y-5 text-text-secondary leading-relaxed">
                 <p>
-                  I speak regularly at international legal conferences on Vietnamese
-                  investment law, dispute resolution, and the practical realities of
-                  cross-border practice. I write for the Apolo Lawyers insights publication
-                  and contribute to international legal commentary.
+                  Beyond client engagements, the practice contributes to legal
+                  commentary on Vietnamese investment law, dispute resolution, and the
+                  practical realities of cross-border practice — through written
+                  publications and speaking engagements at regional legal forums.
                 </p>
                 <p>
-                  Mentorship matters. I supervise junior attorneys at the firm, host
-                  annual training for foreign-law-firm secondees, and contribute to
-                  pro-bono work on access-to-justice initiatives that reach clients who
-                  could not otherwise afford international-quality counsel.
+                  Mentorship is part of the work too. Junior attorneys at the firm
+                  receive direct supervision and structured training, and pro-bono
+                  contributions support access-to-justice initiatives that reach
+                  clients beyond the firm&apos;s usual mandate.
                 </p>
                 <p>
-                  The law is a profession of teaching as much as practice. The best counsel
-                  I have ever worked alongside have been generous educators — and I aim to
-                  do the same.
+                  The view is that the law is a profession of teaching as much as
+                  practice — and that clear explanation of legal concepts is part of
+                  what effective representation looks like for international clients.
                 </p>
               </div>
 
@@ -644,23 +644,23 @@ export default function AboutPage() {
 
               <div className="mt-8 space-y-5 text-white/80 leading-relaxed">
                 <p>
-                  Ho Chi Minh City has been the home of my practice for two decades. From
-                  the courthouses of District 1 to the industrial zones of Binh Duong, from
-                  the corporate offices of District 2 to the conference rooms of the major
-                  international hotels — these are the rooms where Vietnamese law actually
-                  happens.
+                  Ho Chi Minh City has been the home of this practice for two decades.
+                  From the central courthouses to the industrial zones of the surrounding
+                  provinces, from corporate offices across Saigon to the conference rooms
+                  of major international venues — these are the rooms where Vietnamese
+                  law actually happens.
                 </p>
                 <p>
-                  Knowing this city is not optional for an international lawyer working
-                  here. The relationships with court administrators, the working language
-                  with local government departments, the networks of trusted notaries,
-                  translators, and accountants — all of it is what turns the substantive
-                  legal advice into actual outcomes for clients.
+                  Knowing this city is not optional for a lawyer serving international
+                  clients here. Working relationships with court administrators and local
+                  government departments, and networks of trusted notaries, translators,
+                  and accountants — all of it is what turns substantive legal advice into
+                  actual outcomes for clients.
                 </p>
                 <p>
-                  I am, fundamentally, a Vietnamese lawyer. Practising in Vietnam, in
-                  Vietnamese, before Vietnamese institutions. The international dimension of
-                  my practice is what I do for foreign clients — not what I am.
+                  He is, fundamentally, a Vietnamese lawyer — practising in Vietnam, in
+                  Vietnamese, before Vietnamese institutions. The international dimension
+                  of the practice is what is delivered for foreign clients.
                 </p>
               </div>
 
