@@ -38,10 +38,11 @@ export const IDENTITY = {
   // Direct partner email (contact-page Direct Contact card).
   directEmail: 'hien.vo@apololawyers.com',
 
-  // Primary CTA / WhatsApp number (Henry Vo's direct line, per Round 2).
-  callCenterDisplay: '(+84) 913.479.179',
-  callCenterTel: '+84913479179',
-  callCenterWhatsApp: '84913479179',
+  // Primary CTA / WhatsApp / call-center number. Owner correction 2026-05-29:
+  // the call center is 0903419479 (reverts the Round 2 sheet's 913479179).
+  callCenterDisplay: '(+84) 903.419.479',
+  callCenterTel: '+84903419479',
+  callCenterWhatsApp: '84903419479',
 
   officeHours: 'Mon–Fri · 8:30 AM – 6:00 PM (GMT+7)',
 
@@ -54,7 +55,7 @@ export const IDENTITY = {
       ],
       phones: [
         { label: 'Office', display: '(+8428) 66.701.709', tel: '+842866701709' },
-        { label: 'Direct', display: '(+84) 913.479.179', tel: '+84913479179' },
+        { label: 'Direct', display: '(+84) 903.419.479', tel: '+84903419479' },
       ],
     },
     {
@@ -65,7 +66,7 @@ export const IDENTITY = {
       ],
       phones: [
         { label: 'Office', display: '(+8428) 35 059 349', tel: '+842835059349' },
-        { label: 'Direct', display: '(+84) 913.479.179', tel: '+84913479179' },
+        { label: 'Direct', display: '(+84) 903.419.479', tel: '+84903419479' },
       ],
     },
   ],

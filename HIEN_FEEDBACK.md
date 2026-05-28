@@ -196,3 +196,32 @@ The Round 2 sheet from Mr Hien contains 26 specific revisions. Items below are g
 - **Hien-supplied professional photos** (sheet item 17) — wait for delivery; mix-blend-multiply is the current band-aid.
 - **VN spelling fixes** (sheet items 3–7) — N/A for lawyer.id.vn (EN-only site).
 - **law.org.vn court-system content rules** (sheet items 19–21) — wrong site.
+
+---
+
+## Round 2 — Post-deploy corrections (owner feedback 2026-05-29)
+
+Verbal feedback from Thach/Hien after the first Vercel deploy attempt.
+
+### F-018: Call center number correction
+
+- **Severity**: high · **Category**: content (contact)
+- **Feedback**: "Callcenter là 0903419479. Phần contact: cũng sửa luôn như vậy." — the call-center number is **0903419479**, not the 913479179 entered on the Round 2 sheet. Apply to the contact section too.
+- **Fix applied**: `src/data/identity.ts` SSOT — `callCenterDisplay`/`callCenterTel`/`callCenterWhatsApp` reverted to `(+84) 903.419.479` / `+84903419479` / `84903419479`, and both offices' "Direct" lines updated to match. Contact page, footer, WhatsApp button, and mobile menu all read from `IDENTITY`, so they inherit automatically.
+- **Status**: **fixed**
+
+### F-019: FDI practice area not showing
+
+- **Severity**: medium · **Category**: bug (routing/listing)
+- **Feedback**: "Phần practise thiếu FDI, trang đó có tồn tại mà ko được show lên." — the FDI page exists but isn't listed.
+- **Root cause**: `src/app/(frontend)/practice-areas/page.tsx` rendered a **hardcoded 7-item array** that was never updated when the 8th area was added. The data layer (`practice-areas.ts`), homepage preview, footer, and sitemap all already had FDI; only the listing grid was missing it.
+- **Fix applied**: added the FDI card to the listing array + updated the page meta description. Build now prerenders 8 `/practice-areas/[slug]` paths.
+- **Status**: **fixed**
+
+### F-020: Vercel build failure + admin login
+
+- **Severity**: blocker · **Category**: deployment/config
+- **Feedback**: build fails with "PAYLOAD_SECRET env var must be set…" (Failed to collect page data for /api/contact); PayloadCMS admin login not working.
+- **Root cause**: the Vercel project is missing the `PAYLOAD_SECRET` and `DATABASE_URI` env vars. `payload.config.ts` validates them at **import time**, and `/api/contact` triggers that import during the build's page-data collection → build aborts. With no successful build there is no deployed `/admin` to log into. Local build with `.env` present exits 0 (verified), confirming the code is sound.
+- **Fix**: configuration only (no code change). Set in Vercel → Settings → Environment Variables (Production + Preview): `PAYLOAD_SECRET`, `DATABASE_URI`, `NEXT_PUBLIC_SITE_URL=https://lawyer.id.vn`, `NEXT_PUBLIC_DEFAULT_LOCALE`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and optionally `CONTACT_HUB_URL`. `NEXT_PUBLIC_SITE_URL` must be the real origin (not localhost) or admin login fails on CSRF/cookies. `.env.example` updated to document this.
+- **Status**: **fixed** (code/docs) · **awaiting** owner to set Vercel env vars + redeploy

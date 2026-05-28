@@ -8,7 +8,7 @@ import { generatePageMetadata, generateBreadcrumbJsonLd, generateLegalServiceJso
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Practice Areas',
-  description: 'Comprehensive legal services for foreign clients in Vietnam: civil litigation, land & property, family law, corporate law, labor disputes, criminal defense, and international arbitration.',
+  description: 'Comprehensive legal services for foreign clients in Vietnam: civil litigation, land & property, family law, corporate law, labor disputes, criminal defense, international arbitration, and FDI, investment & immigration.',
   path: '/practice-areas',
 })
 
@@ -54,6 +54,12 @@ const practiceAreas = [
     title: 'International Arbitration',
     description: 'Commercial arbitration with international parties at VIAC and other institutions. Enforcement of foreign arbitral awards and alternative dispute resolution.',
     icon: '🏛️',
+  },
+  {
+    slug: 'fdi-investment-immigration',
+    title: 'FDI, Investment & Immigration',
+    description: 'Legal support for foreign investors and expatriates in Vietnam — company setup, M&A, investment structuring, visas, temporary residence cards (TRCs), and work permits.',
+    icon: '🌐',
   },
 ]
 
