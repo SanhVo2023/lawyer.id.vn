@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = casesData[slug]
   if (!c) return {}
   return generatePageMetadata({
-    title: `${c.title} — Henry Vo`,
+    title: c.title,
     description: `Case study: ${c.title}. ${c.area} matter for a ${c.country} client. ${c.outcome.split('.')[0]}.`.slice(0, 160),
     path: `/experience/${slug}`,
   })

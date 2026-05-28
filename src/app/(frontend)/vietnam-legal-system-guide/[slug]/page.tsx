@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!guide) return {}
 
   return generatePageMetadata({
-    title: `${guide.title} — Vietnam Legal System Guide | Henry Vo`,
+    title: `${guide.title} — Vietnam Legal System Guide`,
     description: guide.description,
     path: `/vietnam-legal-system-guide/${slug}`,
   })

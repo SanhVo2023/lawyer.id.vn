@@ -12,7 +12,7 @@ import { IMAGES } from '@/lib/images'
 import { IDENTITY } from '@/data/identity'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'About Henry Vo — Vietnamese Lawyer for International Clients',
+  title: 'About Henry Vo',
   description:
     'Henry Vo (Vo Thien Hien) — Managing Partner of Apolo Lawyers since 2018. Vietnamese lawyer with over 20 years of practice representing foreign clients in Vietnam across civil litigation, corporate, family law, criminal defence, and arbitration.',
   path: '/about',
