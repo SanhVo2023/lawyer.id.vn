@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import CredentialsBlock from '@/components/identity/CredentialsBlock'
+import CredentialIcon from '@/components/ui/CredentialIcon'
 import JurisdictionsRow from '@/components/identity/JurisdictionsRow'
 import { IDENTITY } from '@/data/identity'
 import { IMAGES } from '@/lib/images'
@@ -46,13 +47,7 @@ export default function MeetCounsel() {
               transition={{ duration: 0.7, delay: 0.5 }}
               className="mt-4 mx-auto md:mt-0 md:absolute md:-bottom-4 md:left-1/2 md:-translate-x-1/2 lg:left-auto lg:right-0 lg:translate-x-0 flex items-center gap-3 bg-primary text-white px-5 py-3 rounded-sm shadow-2xl border border-accent/30 w-fit"
             >
-              <Image
-                src={IMAGES.iconScales.cdn}
-                alt=""
-                width={28}
-                height={28}
-                className="opacity-90"
-              />
+              <CredentialIcon name="scales" className="h-7 w-7 text-accent" />
               <div className="font-[family-name:var(--font-inter)]">
                 <div className="text-[10px] uppercase tracking-[0.2em] text-accent">Verified Identity</div>
                 <div className="text-xs text-white/90 mt-0.5">Vietnam Bar · AEA Member</div>

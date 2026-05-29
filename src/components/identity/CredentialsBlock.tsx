@@ -1,6 +1,5 @@
-import Image from 'next/image'
 import { IDENTITY } from '@/data/identity'
-import { IMAGES } from '@/lib/images'
+import CredentialIcon, { pickCredentialIcon } from '@/components/ui/CredentialIcon'
 
 interface CredentialsBlockProps {
   /**
@@ -48,13 +47,12 @@ export default function CredentialsBlock({
       <ul className={`space-y-4 ${className}`}>
         {items.map((c, i) => (
           <li key={i} className="flex items-start gap-4">
-            <Image
-              src={IMAGES.iconScales.cdn}
-              alt=""
-              width={28}
-              height={28}
-              className="flex-shrink-0 mt-1 opacity-80"
-            />
+            <span className={`flex-shrink-0 mt-0.5 flex h-9 w-9 items-center justify-center rounded-sm ${light ? 'bg-white/10' : 'bg-accent/10'}`}>
+              <CredentialIcon
+                name={pickCredentialIcon(`${c.label} ${c.detail}`)}
+                className="h-5 w-5 text-accent"
+              />
+            </span>
             <div>
               <div className={`text-base font-semibold ${titleColor}`}>{c.label}</div>
               <div className={`mt-0.5 text-sm ${detailColor} font-[family-name:var(--font-inter)]`}>
