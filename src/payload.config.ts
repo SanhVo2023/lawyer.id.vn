@@ -56,9 +56,23 @@ if (!process.env.DATABASE_URI) {
   throw new Error('DATABASE_URI env var must be set (pooled Supabase connection)')
 }
 
+// Origins the admin may send authenticated (cookie) requests from. Payload only
+// auto-trusts `serverURL` for CSRF, so the custom domain (both www and non-www)
+// MUST be listed here or every admin mutation (save/update/delete) 403s when the
+// admin is opened on that domain — reads and /api/users/me still succeed, which
+// is the tell-tale signature of a CSRF/origin block rather than a real auth loss.
+const ADMIN_ORIGINS = [
+  'https://lawyer.id.vn',
+  'https://www.lawyer.id.vn',
+  process.env.NEXT_PUBLIC_SITE_URL,
+  'http://localhost:3000',
+].filter(Boolean) as string[]
+
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
   secret: process.env.PAYLOAD_SECRET,
+  cors: ADMIN_ORIGINS,
+  csrf: ADMIN_ORIGINS,
 
   admin: {
     user: Users.slug,
