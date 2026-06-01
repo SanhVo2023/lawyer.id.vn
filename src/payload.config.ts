@@ -23,6 +23,7 @@ import {
   FixedToolbarFeature,
 } from '@payloadcms/richtext-lexical'
 import { seoPlugin } from '@payloadcms/plugin-seo'
+import { s3Storage } from '@payloadcms/storage-s3'
 import sharp from 'sharp'
 
 // Collections
@@ -107,7 +108,12 @@ export default buildConfig({
   }),
 
   db: postgresAdapter({
-    push: process.env.NODE_ENV !== 'production',
+    // `push: true` runs a Drizzle schema introspection ("Pulling schema from
+    // database…") on init, which hangs indefinitely against the pooled Supabase
+    // connection — the admin panel never loads (also blocks `next dev --webpack`).
+    // The schema is already migrated and the project rule is "no DDL outside
+    // payload migrate", so auto-push is disabled. Run `npx payload migrate`.
+    push: false,
     // Isolation: lawyer.id.vn lives entirely in `lid.*` Postgres schema.
     // PAYLOAD_SETUP_SPEC.md mandated `tablePrefix: 'lid_'`, but tablePrefix is not a real
     // option in @payloadcms/db-postgres v3.81 (no effect, doesn't prefix enums).
@@ -134,6 +140,29 @@ export default buildConfig({
         `${typeof doc?.title === 'string' ? doc.title : 'Henry Vo'} | International Lawyer in Vietnam`,
       generateDescription: ({ doc }) =>
         typeof doc?.excerpt === 'string' ? doc.excerpt : '',
+    }),
+
+    // Store Media uploads in Cloudflare R2 (S3-compatible) instead of the local
+    // filesystem — REQUIRED on Vercel, whose serverless FS is read-only (this is
+    // why uploads / saving articles-with-images failed). No `prefix` is set, so
+    // no new DB column is added (avoids a migration); files land at the bucket
+    // root and are served directly from the public R2 URL.
+    s3Storage({
+      collections: {
+        media: {
+          disablePayloadAccessControl: true,
+          generateFileURL: ({ filename }) => `${process.env.R2_PUBLIC_URL}/${filename}`,
+        },
+      },
+      bucket: process.env.R2_BUCKET_NAME || 'apolowebsite',
+      config: {
+        region: 'auto',
+        endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+        credentials: {
+          accessKeyId: process.env.R2_ACCESS_KEY_ID || '',
+          secretAccessKey: process.env.R2_SECRET_ACCESS_KEY || '',
+        },
+      },
     }),
   ],
 

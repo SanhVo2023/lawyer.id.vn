@@ -12,7 +12,9 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev',
-        pathname: '/lawyer.id.vn/**',
+        // Covers both the curated /lawyer.id.vn/** assets and Payload Media
+        // uploads stored at the R2 bucket root (no prefix in s3Storage).
+        pathname: '/**',
       },
     ],
   },
