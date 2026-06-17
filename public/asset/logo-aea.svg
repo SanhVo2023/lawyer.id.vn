@@ -270,7 +270,7 @@
       <path
          id="path1"
          d="M 0,0 H 591 V 445.099 H 0 Z"
-         style="fill:#196abd;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         style="fill:#196abd;fill-opacity:0;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,-1.3333333,0,593.46533)" />
       <path
          id="path2"

@@ -1,10 +1,9 @@
 import Link from 'next/link'
 import { IDENTITY } from '@/data/identity'
 
-// Affiliation logos. Each is trimmed of transparent padding so they balance at a
-// uniform size, and presented on a white tile: these partner logos contain dark
-// ink (navy wordmarks, a dark globe, AEA's blue mark) that is invisible directly
-// on the navy footer, so a clean white card is the legible, consistent treatment.
+// Affiliation logos, transparent on the navy footer (no card). Each source is
+// trimmed of its transparent padding so they all render at the same height and
+// look balanced/harmonious despite different native aspect ratios.
 const affiliations = [
   {
     src: '/asset/fl-apolo.png',
@@ -17,7 +16,7 @@ const affiliations = [
     href: undefined,
   },
   {
-    src: '/asset/logo-aea-en.png',
+    src: '/asset/logo-aea.svg',
     alt: 'Association of European Attorneys (AEA)',
     href: undefined,
   },
@@ -196,16 +195,16 @@ export default function Footer() {
               <span className="w-8 h-px bg-accent/40" />
             </span>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-8 items-stretch justify-items-center">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 items-center justify-items-center">
             {affiliations.map((a) => {
               const inner = (
-                <div className="group flex h-20 w-full items-center justify-center rounded-md bg-white px-6 py-4 shadow-md ring-1 ring-black/5 transition-transform duration-300 hover:-translate-y-0.5">
+                <div className="group flex h-14 w-full items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={a.src}
                     alt={a.alt}
                     loading="lazy"
-                    className="max-h-12 w-auto max-w-full object-contain"
+                    className="h-14 w-auto max-w-full object-contain opacity-90 transition-opacity duration-300 group-hover:opacity-100"
                   />
                 </div>
               )
@@ -215,13 +214,13 @@ export default function Footer() {
                   href={a.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full max-w-[190px]"
+                  className="block"
                   aria-label={a.alt}
                 >
                   {inner}
                 </a>
               ) : (
-                <div key={a.src} className="w-full max-w-[190px]" aria-label={a.alt}>{inner}</div>
+                <div key={a.src} aria-label={a.alt}>{inner}</div>
               )
             })}
           </div>
