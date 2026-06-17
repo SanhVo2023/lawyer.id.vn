@@ -1,10 +1,10 @@
 'use client'
 
-import Image from 'next/image'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import SectionHeading from '@/components/ui/SectionHeading'
-import { IMAGES, type ImageId } from '@/lib/images'
+import { type ImageId } from '@/lib/images'
+import Icon, { type IconName } from '@/components/ui/Icon'
 
 export interface PersonaItem {
   persona: string
@@ -36,7 +36,7 @@ export default function WhoIHelp({
 
         <div ref={ref} className={`grid grid-cols-1 gap-6 ${personas.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
           {personas.map((p, i) => {
-            const icon = IMAGES[p.iconId]
+            const iconName = p.iconId.replace(/^icon/, '').toLowerCase() as IconName
             return (
               <motion.div
                 key={i}
@@ -46,13 +46,7 @@ export default function WhoIHelp({
                 whileHover={{ y: -6 }}
                 className="group relative rounded-sm border border-border bg-white p-8 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5 transition-all duration-500"
               >
-                <Image
-                  src={icon.cdn}
-                  alt=""
-                  width={56}
-                  height={56}
-                  className="opacity-90"
-                />
+                <Icon name={iconName} className="w-14 h-14 text-accent" strokeWidth={1.4} />
                 <h3 className="mt-6 text-lg font-semibold text-primary">{p.persona}</h3>
                 <p className="mt-3 text-sm text-text-secondary leading-relaxed">{p.needs}</p>
 

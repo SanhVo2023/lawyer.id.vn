@@ -1,10 +1,10 @@
 'use client'
 
-import Image from 'next/image'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import SectionHeading from '@/components/ui/SectionHeading'
-import { IMAGES, type ImageId } from '@/lib/images'
+import { type ImageId } from '@/lib/images'
+import Icon, { type IconName } from '@/components/ui/Icon'
 
 export interface ProblemItem {
   title: string
@@ -35,7 +35,7 @@ export default function ProblemStatement({
 
         <div ref={ref} className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {problems.map((problem, i) => {
-            const icon = IMAGES[problem.iconId]
+            const iconName = problem.iconId.replace(/^icon/, '').toLowerCase() as IconName
             return (
               <motion.div
                 key={i}
@@ -49,13 +49,7 @@ export default function ProblemStatement({
                 </span>
 
                 <div className="flex items-start gap-5">
-                  <Image
-                    src={icon.cdn}
-                    alt=""
-                    width={48}
-                    height={48}
-                    className="flex-shrink-0 opacity-90 group-hover:scale-110 transition-transform duration-500"
-                  />
+                  <Icon name={iconName} className="flex-shrink-0 w-12 h-12 text-accent group-hover:scale-110 transition-transform duration-500" />
                   <div>
                     <h3 className="text-lg font-semibold text-primary">{problem.title}</h3>
                     <p className="mt-3 text-sm text-text-secondary leading-relaxed">

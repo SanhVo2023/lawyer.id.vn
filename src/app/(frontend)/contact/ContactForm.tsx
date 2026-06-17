@@ -22,6 +22,9 @@ const countries = [
 
 export default function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  // Bot-protection: timestamp when the form mounted. Submissions faster than a
+  // human could plausibly type are rejected server-side.
+  const [renderedAt] = useState(() => Date.now())
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -35,6 +38,9 @@ export default function ContactForm() {
       country: formData.get('country'),
       matterType: formData.get('matterType'),
       message: formData.get('message'),
+      // Bot-protection signals
+      company: formData.get('company'), // honeypot — must be empty
+      elapsedMs: Date.now() - renderedAt,
     }
 
     try {
@@ -72,6 +78,12 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
+      {/* Honeypot — invisible to humans; bots that fill it are silently dropped. */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+        <label htmlFor="company">Company (leave this field empty)</label>
+        <input type="text" id="company" name="company" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-primary mb-2">

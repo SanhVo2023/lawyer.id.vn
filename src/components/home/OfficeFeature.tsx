@@ -4,6 +4,7 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Image from 'next/image'
 import { IMAGES } from '@/lib/images'
+import Icon, { type IconName } from '@/components/ui/Icon'
 
 export default function OfficeFeature() {
   const ref = useRef<HTMLDivElement>(null)
@@ -43,13 +44,7 @@ export default function OfficeFeature() {
               className="mt-4 md:mt-0 md:absolute md:bottom-8 md:-right-6 bg-primary text-white p-6 rounded-sm shadow-2xl border border-accent/30 max-w-[220px]"
             >
               <div className="flex items-center gap-3 mb-2">
-                <Image
-                  src={IMAGES.iconScales.cdn}
-                  alt=""
-                  width={32}
-                  height={32}
-                  className="opacity-90"
-                />
+                <Icon name="scales" className="w-8 h-8 text-accent" />
                 <span className="text-xs uppercase tracking-[0.2em] text-accent font-[family-name:var(--font-inter)]">
                   Apolo Lawyers
                 </span>
@@ -88,20 +83,14 @@ export default function OfficeFeature() {
 
             {/* Address features */}
             <div className="mt-10 space-y-5">
-              {[
-                { icon: IMAGES.iconGlobe, label: 'Global Practice', desc: 'Clients from 20+ countries' },
-                { icon: IMAGES.iconHandshake, label: 'Personal Service', desc: 'Direct partner-level attention' },
-                { icon: IMAGES.iconContract, label: 'English Documentation', desc: 'All materials available in English' },
-              ].map((item) => (
+              {([
+                { icon: 'globe', label: 'Global Practice', desc: 'Clients from 20+ countries' },
+                { icon: 'handshake', label: 'Personal Service', desc: 'Direct partner-level attention' },
+                { icon: 'contract', label: 'English Documentation', desc: 'All materials available in English' },
+              ] as { icon: IconName; label: string; desc: string }[]).map((item) => (
                 <div key={item.label} className="flex items-start gap-4">
                   <div className="flex-shrink-0 w-12 h-12 rounded-sm bg-accent/10 flex items-center justify-center">
-                    <Image
-                      src={item.icon.cdn}
-                      alt=""
-                      width={28}
-                      height={28}
-                      className="w-7 h-7"
-                    />
+                    <Icon name={item.icon} className="w-7 h-7 text-accent" />
                   </div>
                   <div>
                     <h3 className="text-base font-semibold text-primary">{item.label}</h3>

@@ -8,6 +8,7 @@ import Badge from '@/components/ui/Badge'
 import Flag from '@/components/ui/Flag'
 import ContactCTA from '@/components/ContactCTA'
 import LegalFrameworkBox from '@/components/practice-area/LegalFrameworkBox'
+import Icon from '@/components/ui/Icon'
 import { generatePageMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata'
 import { casesData, caseSlugs } from '@/data/experience'
 import { IMAGES } from '@/lib/images'
@@ -101,7 +102,7 @@ export default async function ExperienceDetailPage({ params }: Props) {
                   {c.matterValue}
                 </div>
                 <div className="mt-4 flex items-center gap-2 text-xs text-white/50 uppercase tracking-wider font-[family-name:var(--font-inter)]">
-                  <Image src={IMAGES.iconScales.cdn} alt="" width={20} height={20} className="opacity-70" />
+                  <Icon name="scales" className="w-5 h-5 text-accent" />
                   Successfully Resolved
                 </div>
               </div>
@@ -114,7 +115,7 @@ export default async function ExperienceDetailPage({ params }: Props) {
       <section className="py-16 bg-surface border-b border-border">
         <div className="mx-auto max-w-4xl px-6 lg:px-8">
           <div className="flex items-start gap-6">
-            <Image src={IMAGES.iconHandshake.cdn} alt="" width={48} height={48} className="flex-shrink-0 opacity-80" />
+            <Icon name="handshake" className="flex-shrink-0 w-12 h-12 text-accent" />
             <div>
               <span className="text-xs font-medium uppercase tracking-[0.2em] text-accent font-[family-name:var(--font-inter)]">
                 Client Context
@@ -173,7 +174,7 @@ export default async function ExperienceDetailPage({ params }: Props) {
 
               <div className="rounded-sm border-l-4 border-accent bg-surface p-8 md:p-10">
                 <div className="flex items-start gap-5">
-                  <Image src={IMAGES.iconScales.cdn} alt="" width={48} height={48} className="flex-shrink-0 opacity-80" />
+                  <Icon name="scales" className="flex-shrink-0 w-12 h-12 text-accent" />
                   <div>
                     <span className="text-xs uppercase tracking-[0.2em] text-accent font-medium font-[family-name:var(--font-inter)]">
                       Lessons & Generalisable Insight

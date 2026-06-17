@@ -1,5 +1,4 @@
-import Image from 'next/image'
-import { IMAGES } from '@/lib/images'
+import Icon from '@/components/ui/Icon'
 
 export interface LegalCode {
   code: string
@@ -24,13 +23,7 @@ export default function LegalFrameworkBox({
       }`}
     >
       <div className="flex items-center gap-3 mb-5">
-        <Image
-          src={IMAGES.iconScales.cdn}
-          alt=""
-          width={28}
-          height={28}
-          className="opacity-90"
-        />
+        <Icon name="scales" className="w-7 h-7 text-accent" />
         <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-accent font-[family-name:var(--font-inter)]">
           {title}
         </h3>

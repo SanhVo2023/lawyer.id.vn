@@ -4,7 +4,15 @@ import { getPayload } from '@/lib/payload'
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { name, email, phone, country, matterType, message } = body
+    const { name, email, phone, country, matterType, message, company, elapsedMs } = body
+
+    // Bot protection (silent): a filled honeypot or an implausibly fast submit
+    // is almost certainly a bot. Return a success-shaped 200 so bots get no
+    // signal, but do NOT persist or mirror the submission.
+    if ((typeof company === 'string' && company.trim() !== '') ||
+        (typeof elapsedMs === 'number' && elapsedMs < 2500)) {
+      return NextResponse.json({ success: true })
+    }
 
     if (!name || !email || !message) {
       return NextResponse.json(

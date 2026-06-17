@@ -1,32 +1,31 @@
 'use client'
 
-import Image from 'next/image'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import SectionHeading from '@/components/ui/SectionHeading'
-import { IMAGES } from '@/lib/images'
+import Icon, { type IconName } from '@/components/ui/Icon'
 
-const helpItems = [
+const helpItems: { icon: IconName; title: string; description: string }[] = [
   {
-    icon: IMAGES.iconGlobe,
+    icon: 'globe',
     title: 'Bridge the Legal Gap',
     description:
       'Vietnam’s legal system may be unfamiliar to foreign clients. I explain Vietnamese legal concepts in clear and practical terms for clients from different legal traditions.',
   },
   {
-    icon: IMAGES.iconHandshake,
+    icon: 'handshake',
     title: 'No Language Barrier',
     description:
       'Client communication is supported by an English speaking legal team. Key documents, court related matters and negotiations are handled with care to preserve clarity and legal accuracy.',
   },
   {
-    icon: IMAGES.iconScales,
+    icon: 'scales',
     title: 'Protect Your Interests',
     description:
       'With experience representing foreign clients before Vietnamese courts and in arbitration related matters, I help clients understand risks, protect their legal interests and make informed decisions.',
   },
   {
-    icon: IMAGES.iconContract,
+    icon: 'contract',
     title: 'Across Time Zones',
     description:
       'For cross border matters, communication can be arranged by email, video call and messaging applications to accommodate different time zones — wherever you are.',
@@ -80,13 +79,7 @@ export default function HowIHelpSection() {
                 transition={{ type: 'spring', stiffness: 300 }}
                 className="mb-6 inline-block"
               >
-                <Image
-                  src={item.icon.cdn}
-                  alt={item.icon.alt}
-                  width={56}
-                  height={56}
-                  className="w-14 h-14 mix-blend-multiply"
-                />
+                <Icon name={item.icon} className="w-14 h-14 text-accent" strokeWidth={1.4} />
               </motion.div>
 
               <h3 className="text-lg font-semibold text-primary mb-3">

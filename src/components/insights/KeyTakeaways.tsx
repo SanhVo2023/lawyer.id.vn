@@ -1,5 +1,4 @@
-import Image from 'next/image'
-import { IMAGES } from '@/lib/images'
+import Icon from '@/components/ui/Icon'
 
 interface KeyTakeawaysProps {
   items: string[]
@@ -13,13 +12,7 @@ export default function KeyTakeaways({
   return (
     <aside className="my-12 rounded-sm border border-accent/30 bg-accent/5 p-8">
       <div className="flex items-center gap-3 mb-6">
-        <Image
-          src={IMAGES.iconScales.cdn}
-          alt=""
-          width={32}
-          height={32}
-          className="opacity-90"
-        />
+        <Icon name="scales" className="w-8 h-8 text-accent" />
         <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-accent font-[family-name:var(--font-inter)]">
           {title}
         </h3>

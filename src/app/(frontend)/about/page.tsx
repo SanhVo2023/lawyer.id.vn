@@ -7,6 +7,7 @@ import SectionHeading from '@/components/ui/SectionHeading'
 import CredentialsBlock from '@/components/identity/CredentialsBlock'
 import JurisdictionsRow from '@/components/identity/JurisdictionsRow'
 import ContactCTA from '@/components/ContactCTA'
+import Icon from '@/components/ui/Icon'
 import { generatePageMetadata, generateBreadcrumbJsonLd, generatePersonJsonLd } from '@/lib/metadata'
 import { IMAGES } from '@/lib/images'
 import { IDENTITY } from '@/data/identity'
@@ -357,13 +358,7 @@ export default function AboutPage() {
       {/* Pull quote */}
       <section className="bg-primary py-10 sm:py-14 md:py-20 lg:py-12 sm:py-16 md:py-24">
         <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
-          <Image
-            src={IMAGES.iconScales.cdn}
-            alt=""
-            width={56}
-            height={56}
-            className="mx-auto opacity-90 mb-6"
-          />
+          <Icon name="scales" className="mx-auto w-14 h-14 text-accent mb-6" />
           <blockquote>
             <p className="text-2xl md:text-3xl lg:text-4xl text-white leading-relaxed font-[family-name:var(--font-heading)] italic">
               &ldquo;Foreign clients navigating Vietnam&apos;s legal system deserve counsel
@@ -513,13 +508,7 @@ export default function AboutPage() {
                 <ul className="space-y-4">
                   {recognition.map((r, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <Image
-                        src={IMAGES.iconGavel.cdn}
-                        alt=""
-                        width={24}
-                        height={24}
-                        className="flex-shrink-0 mt-0.5 opacity-80"
-                      />
+                      <Icon name="gavel" className="flex-shrink-0 mt-0.5 w-6 h-6 text-accent" />
                       <div>
                         <div className="text-base font-semibold text-primary leading-snug">
                           {r.title}

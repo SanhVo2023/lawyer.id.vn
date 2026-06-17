@@ -2,10 +2,9 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import Image from 'next/image'
 import SectionHeading from '@/components/ui/SectionHeading'
 import Flag from '@/components/ui/Flag'
-import { IMAGES } from '@/lib/images'
+import Icon from '@/components/ui/Icon'
 
 const clientCountries = [
   { flag: '🇺🇸', name: 'USA' },
@@ -49,14 +48,8 @@ export default function InternationalReach() {
       </div>
 
       {/* Globe icon as decorative anchor */}
-      <div className="absolute -top-20 -left-20 w-96 h-96 opacity-[0.04] pointer-events-none">
-        <Image
-          src={IMAGES.iconGlobe.cdn}
-          alt=""
-          width={400}
-          height={400}
-          className="w-full h-full"
-        />
+      <div className="absolute -top-20 -left-20 w-96 h-96 opacity-[0.06] pointer-events-none">
+        <Icon name="globe" className="w-full h-full text-white" strokeWidth={0.6} />
       </div>
 
       <div ref={ref} className="relative mx-auto max-w-7xl px-6 lg:px-8">

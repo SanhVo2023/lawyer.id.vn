@@ -1,15 +1,18 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { IDENTITY } from '@/data/identity'
 
+// Affiliation logos. Each is trimmed of transparent padding so they balance at a
+// uniform size, and presented on a white tile: these partner logos contain dark
+// ink (navy wordmarks, a dark globe, AEA's blue mark) that is invisible directly
+// on the navy footer, so a clean white card is the legible, consistent treatment.
 const affiliations = [
   {
-    src: '/asset/logo-transparent.png',
+    src: '/asset/fl-apolo.png',
     alt: 'Apolo Lawyers — Solicitors & Litigators',
     href: 'https://www.apololawyers.com',
   },
   {
-    src: '/asset/logo-lsvn.png',
+    src: '/asset/fl-vbf.png',
     alt: 'Liên Đoàn Luật Sư Việt Nam — Vietnam Bar Federation',
     href: undefined,
   },
@@ -19,7 +22,7 @@ const affiliations = [
     href: undefined,
   },
   {
-    src: '/asset/logo-global-law-experts.webp',
+    src: '/asset/fl-gle.png',
     alt: 'Global Law Experts',
     href: undefined,
   },
@@ -55,7 +58,7 @@ export default function Footer() {
     <footer className="bg-primary text-white/80">
       {/* Main footer content */}
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.45fr]">
           {/* Column 1: About */}
           <div className="lg:col-span-1">
             <div className="flex flex-col">
@@ -148,7 +151,7 @@ export default function Footer() {
                 <div key={office.label}>
                   <p className="font-medium text-white/80 mb-1">{office.label}</p>
                   {office.lines.map((line) => (
-                    <p key={line}>{line}</p>
+                    <p key={line} className="text-pretty leading-relaxed">{line}</p>
                   ))}
                   <div className="mt-2 space-y-0.5">
                     {office.phones.map((p) => (
@@ -193,17 +196,16 @@ export default function Footer() {
               <span className="w-8 h-px bg-accent/40" />
             </span>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10 items-center">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-8 items-stretch justify-items-center">
             {affiliations.map((a) => {
               const inner = (
-                <div className="group relative h-20 w-full flex items-center justify-center">
-                  <Image
+                <div className="group flex h-20 w-full items-center justify-center rounded-md bg-white px-6 py-4 shadow-md ring-1 ring-black/5 transition-transform duration-300 hover:-translate-y-0.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={a.src}
                     alt={a.alt}
-                    width={160}
-                    height={80}
-                    style={{ height: 'auto', width: 'auto' }}
-                    className="max-h-20 max-w-full object-contain opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+                    loading="lazy"
+                    className="max-h-12 w-auto max-w-full object-contain"
                   />
                 </div>
               )
@@ -213,16 +215,28 @@ export default function Footer() {
                   href={a.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block"
+                  className="block w-full max-w-[190px]"
                   aria-label={a.alt}
                 >
                   {inner}
                 </a>
               ) : (
-                <div key={a.src} aria-label={a.alt}>{inner}</div>
+                <div key={a.src} className="w-full max-w-[190px]" aria-label={a.alt}>{inner}</div>
               )
             })}
           </div>
+        </div>
+      </div>
+
+      {/* Legal disclaimer — shown site-wide */}
+      <div className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-6 py-6 lg:px-8">
+          <p className="text-xs leading-relaxed text-white/40 font-[family-name:var(--font-inter)] text-pretty">
+            <span className="text-white/60">Disclaimer:</span> The information on this website is provided for general
+            informational purposes only and does not constitute legal advice. Accessing this site or contacting us does
+            not create a lawyer–client relationship. For advice on your specific matter, please consult a qualified
+            lawyer. Past results do not guarantee a similar outcome.
+          </p>
         </div>
       </div>
 
