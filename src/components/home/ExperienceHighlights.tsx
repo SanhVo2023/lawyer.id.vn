@@ -66,7 +66,9 @@ export default function ExperienceHighlights() {
                   <Flag emoji={item.flag} size={32} className="rounded-sm shadow-sm" />
                 </div>
 
-                <div className="flex items-center gap-2 mb-4">
+                {/* pr-12 reserves the corner occupied by the absolute flag so the
+                    country pill never underlaps it on narrow cards (QA-LID-004) */}
+                <div className="flex flex-wrap items-center gap-2 mb-4 pr-12">
                   <Badge variant="teal">{item.practiceArea}</Badge>
                   <Badge>{item.country}</Badge>
                 </div>

@@ -8,7 +8,7 @@ import { IDENTITY } from '@/data/identity'
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Contact',
-  description: 'Get in touch with Henry Vo for a confidential consultation. WhatsApp, email, or contact form. We respond within 24 hours. Two offices in Ho Chi Minh City.',
+  description: 'Get in touch with Vo Thien Hien for a confidential consultation. WhatsApp, email, or contact form. We respond within 24 hours. Two offices in Ho Chi Minh City.',
   path: '/contact',
 })
 

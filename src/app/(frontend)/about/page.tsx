@@ -13,9 +13,9 @@ import { IMAGES } from '@/lib/images'
 import { IDENTITY } from '@/data/identity'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'About Henry Vo',
+  title: 'About Vo Thien Hien',
   description:
-    'Henry Vo (Vo Thien Hien) — Managing Partner of Apolo Lawyers since 2018. Vietnamese lawyer with over 20 years of practice representing foreign clients in Vietnam across civil litigation, corporate, family law, criminal defence, and arbitration.',
+    'Vo Thien Hien (Vo Thien Hien) — Managing Partner of Apolo Lawyers since 2018. Vietnamese lawyer with over 20 years of practice representing foreign clients in Vietnam across civil litigation, corporate, family law, criminal defence, and arbitration.',
   path: '/about',
 })
 
@@ -93,7 +93,7 @@ export default function AboutPage() {
       ...generatePersonJsonLd(),
       '@type': ['Person', 'Attorney', 'ProfilePage'],
       description:
-        'Henry Vo (Vo Thien Hien) is the Managing Partner of Apolo Lawyers since 2018, with over 20 years of legal practice in Vietnam representing foreign clients in civil litigation, corporate law, family law, criminal defence, and arbitration.',
+        'Vo Thien Hien (Vo Thien Hien) is the Managing Partner of Apolo Lawyers since 2018, with over 20 years of legal practice in Vietnam representing foreign clients in civil litigation, corporate law, family law, criminal defence, and arbitration.',
     },
   ]
 
@@ -185,7 +185,7 @@ export default function AboutPage() {
 
               <div className="mt-10 prose prose-lg max-w-none text-text-secondary leading-relaxed space-y-6">
                 <p className="text-xl text-primary font-medium">
-                  Lawyer Vo Thien Hien, also known as Henry Vo, is a Vietnamese lawyer
+                  Lawyer Vo Thien Hien, also known as Vo Thien Hien, is a Vietnamese lawyer
                   with more than {IDENTITY.yearsExperience} years of legal practice
                   experience in Vietnam, focusing on litigation, arbitration, dispute
                   resolution and legal advisory work.
@@ -737,7 +737,7 @@ export default function AboutPage() {
       <section className="py-16 border-y border-border">
         <div className="mx-auto max-w-7xl px-6 lg:px-8 text-center">
           <p className="text-sm text-text-secondary font-[family-name:var(--font-inter)]">
-            Henry Vo is the Managing Partner of{' '}
+            Vo Thien Hien is the Managing Partner of{' '}
             <a
               href="https://www.apololawyers.com"
               className="text-accent hover:underline"

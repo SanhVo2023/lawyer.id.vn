@@ -41,7 +41,7 @@ export default function Header() {
             <Link href="/" className="group flex items-center gap-3">
               <div className="flex flex-col">
                 <span className="font-[family-name:var(--font-heading)] text-lg font-normal tracking-[0.1em] text-white transition-colors duration-300 group-hover:text-accent sm:text-xl">
-                  HENRY VO
+                  VO THIEN HIEN
                 </span>
                 <span className="font-[family-name:var(--font-inter)] text-[10px] font-medium uppercase tracking-[0.3em] text-accent/70">
                   Attorney at Law

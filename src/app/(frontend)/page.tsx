@@ -18,9 +18,9 @@ import {
 } from '@/lib/metadata'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'Henry Vo — Vietnamese Lawyer for International Clients | Apolo Lawyers',
+  title: 'Vo Thien Hien — Vietnamese Lawyer for International Clients | Apolo Lawyers',
   description:
-    'Henry Vo (Vo Thien Hien), Managing Partner of Apolo Lawyers since 2018. Vietnamese lawyer with over 20 years of practice representing foreign clients in civil litigation, corporate law, family law, criminal defence, and arbitration. Clients from 20+ countries.',
+    'Vo Thien Hien (Vo Thien Hien), Managing Partner of Apolo Lawyers since 2018. Vietnamese lawyer with over 20 years of practice representing foreign clients in civil litigation, corporate law, family law, criminal defence, and arbitration. Clients from 20+ countries.',
   path: '/',
 })
 
@@ -29,13 +29,13 @@ export default function HomePage() {
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'Henry Vo - Vietnamese Lawyer for International Clients',
+      name: 'Vo Thien Hien - Vietnamese Lawyer for International Clients',
       alternateName: 'Vo Thien Hien - Lawyer for International Clients',
       url: 'https://lawyer.id.vn',
       inLanguage: 'en',
       publisher: {
         '@type': 'Person',
-        name: 'Henry Vo',
+        name: 'Vo Thien Hien',
         alternateName: 'Vo Thien Hien',
         jobTitle: 'Managing Partner',
         worksFor: {

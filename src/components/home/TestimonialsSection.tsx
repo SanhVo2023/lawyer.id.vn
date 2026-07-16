@@ -11,7 +11,7 @@ import { IMAGES } from '@/lib/images'
 const testimonials = [
   {
     quote:
-      'Henry resolved a complex contract dispute that had stalled for months. His command of English and clear strategic thinking made working across continents effortless.',
+      'Vo Thien Hien resolved a complex contract dispute that had stalled for months. His command of English and clear strategic thinking made working across continents effortless.',
     name: 'James W.',
     role: 'CFO',
     country: 'France',
@@ -20,7 +20,7 @@ const testimonials = [
   },
   {
     quote:
-      'Going through divorce in a foreign country was terrifying. Henry handled everything with empathy and precision. The custody outcome exceeded what I thought possible.',
+      'Going through divorce in a foreign country was terrifying. Vo Thien Hien handled everything with empathy and precision. The custody outcome exceeded what I thought possible.',
     name: 'Sarah M.',
     role: 'Expat Resident',
     country: 'Australia',
@@ -29,7 +29,7 @@ const testimonials = [
   },
   {
     quote:
-      'Henry delivered exceptional VIAC arbitration representation. Coordination with our Korean legal team was seamless from start to finish.',
+      'Vo Thien Hien delivered exceptional VIAC arbitration representation. Coordination with our Korean legal team was seamless from start to finish.',
     name: 'Mr. Park',
     role: 'General Counsel',
     country: 'South Korea',
@@ -50,6 +50,7 @@ export default function TestimonialsSection() {
           src={IMAGES.bgOfficeTexture.cdn}
           alt=""
           fill
+          sizes="100vw"
           className="object-cover"
           aria-hidden="true"
         />

@@ -4,6 +4,7 @@ import JsonLd from '@/components/JsonLd'
 import HubHero from '@/components/layout/HubHero'
 import SectionHeading from '@/components/ui/SectionHeading'
 import ContactCTA from '@/components/ContactCTA'
+import Icon, { type IconName } from '@/components/ui/Icon'
 import { generatePageMetadata, generateBreadcrumbJsonLd, generateLegalServiceJsonLd } from '@/lib/metadata'
 
 export const metadata: Metadata = generatePageMetadata({
@@ -12,54 +13,54 @@ export const metadata: Metadata = generatePageMetadata({
   path: '/practice-areas',
 })
 
-const practiceAreas = [
+const practiceAreas: { slug: string; title: string; description: string; icon: IconName }[] = [
   {
     slug: 'civil-litigation',
     title: 'Civil Litigation',
     description: 'Representing foreign clients in Vietnamese courts for contract disputes, debt recovery, tort claims, and complex civil proceedings. Experience with multi-party disputes involving international elements.',
-    icon: '⚖️',
+    icon: 'scales',
   },
   {
     slug: 'land-and-property',
     title: 'Land & Property',
     description: 'Real estate disputes, land use rights, property investment matters, and development projects involving foreign investors. Navigating Vietnam\'s unique land ownership framework for foreigners.',
-    icon: '🏢',
+    icon: 'building',
   },
   {
     slug: 'family-law-and-divorce',
     title: 'Family Law & Divorce',
     description: 'International divorce, child custody across borders, prenuptial agreements, and cross-border family matters involving Vietnamese and foreign nationals.',
-    icon: '👨‍👩‍👧',
+    icon: 'users',
   },
   {
     slug: 'corporate-and-commercial',
     title: 'Corporate & Commercial',
     description: 'Foreign direct investment, joint ventures, M&A, corporate governance disputes, and commercial law matters for foreign-invested enterprises in Vietnam.',
-    icon: '💼',
+    icon: 'briefcase',
   },
   {
     slug: 'labor-and-employment',
     title: 'Labor & Employment',
     description: 'Employment disputes for foreign employers and employees, work permit issues, termination disputes, and labor law compliance for international businesses.',
-    icon: '🤝',
+    icon: 'handshake',
   },
   {
     slug: 'criminal-defense',
     title: 'Criminal Defense',
     description: 'Criminal matters involving foreign nationals — from arrest and investigation through trial. Protecting the rights of foreigners in the Vietnamese criminal justice system.',
-    icon: '🛡️',
+    icon: 'shield',
   },
   {
     slug: 'arbitration',
     title: 'International Arbitration',
     description: 'Commercial arbitration with international parties at VIAC and other institutions. Enforcement of foreign arbitral awards and alternative dispute resolution.',
-    icon: '🏛️',
+    icon: 'landmark',
   },
   {
     slug: 'fdi-investment-immigration',
     title: 'FDI, Investment & Immigration',
     description: 'Legal support for foreign investors and expatriates in Vietnam — company setup, M&A, investment structuring, visas, temporary residence cards (TRCs), and work permits.',
-    icon: '🌐',
+    icon: 'globe',
   },
 ]
 
@@ -94,7 +95,7 @@ export default function PracticeAreasPage() {
                 href={`/practice-areas/${area.slug}`}
                 className="group rounded-sm border border-border p-8 transition-all duration-300 hover:border-accent/30 hover:shadow-lg hover:shadow-accent/5"
               >
-                <span className="text-3xl mb-4 block">{area.icon}</span>
+                <Icon name={area.icon} className="mb-4 block h-9 w-9 text-accent" />
                 <h2 className="text-xl font-semibold text-primary group-hover:text-accent transition-colors duration-300">
                   {area.title}
                 </h2>

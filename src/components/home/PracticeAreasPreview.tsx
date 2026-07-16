@@ -103,6 +103,7 @@ export default function PracticeAreasPreview() {
           src={IMAGES.bgOfficeTexture.cdn}
           alt=""
           fill
+          sizes="100vw"
           className="object-cover"
           aria-hidden="true"
         />

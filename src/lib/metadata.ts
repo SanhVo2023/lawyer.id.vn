@@ -30,7 +30,7 @@ export function generatePageMetadata({
       title,
       description,
       url,
-      siteName: 'Henry Vo - Vietnamese Lawyer for International Clients',
+      siteName: 'Vo Thien Hien - Vietnamese Lawyer for International Clients',
       locale: 'en_US',
       type: 'website',
       images: [{ url: finalOgImage, width: 1200, height: 630 }],
@@ -63,7 +63,7 @@ export function generatePersonJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': ['Person', 'Attorney'],
-    name: 'Henry Vo',
+    name: 'Vo Thien Hien',
     alternateName: 'Vo Thien Hien',
     jobTitle: 'Managing Partner',
     worksFor: {
@@ -101,7 +101,7 @@ export function generateLegalServiceJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'LegalService',
-    name: 'Henry Vo - Vietnamese Lawyer for International Clients',
+    name: 'Vo Thien Hien - Vietnamese Lawyer for International Clients',
     url: siteUrl,
     telephone: IDENTITY.callCenterTel,
     email: IDENTITY.email,

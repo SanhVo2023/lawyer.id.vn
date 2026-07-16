@@ -52,12 +52,12 @@ export default async function PracticeAreaDetailPage({ params }: Props) {
     {
       '@context': 'https://schema.org',
       '@type': 'LegalService',
-      name: `${data.title} — Henry Vo`,
+      name: `${data.title} — Vo Thien Hien`,
       description: data.metaDescription,
       url: `https://lawyer.id.vn/practice-areas/${slug}`,
       provider: {
         '@type': 'Person',
-        name: 'Henry Vo',
+        name: 'Vo Thien Hien',
         jobTitle: 'Managing Partner',
       },
     },

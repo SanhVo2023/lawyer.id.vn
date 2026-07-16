@@ -23,7 +23,7 @@ export interface ArticleData {
   authorNote: string
   relatedArticles: string[]
   relatedPracticeAreas: string[]
-  /** Author byline. Defaults to the editorial team. Set to 'Henry Vo' only for
+  /** Author byline. Defaults to the editorial team. Set to 'Vo Thien Hien' only for
    *  articles personally authored by Mr Hien — per Hien feedback F-002, AI/staff-drafted
    *  articles must not carry his byline. */
   author?: string
@@ -205,7 +205,7 @@ const divorceGuide: ArticleData = {
       heading: 'The Vietnamese divorce process step-by-step',
       body: [
         "**Step 1: Pre-filing assessment.** A consultation with counsel to map the situation: marriage details, children, assets, liabilities, the parties' positions on key issues. Output: a written assessment of options, costs, and likely timeline.",
-        "**Step 2: Filing.** A divorce petition is filed at the competent court — typically the District People's Court of the spouse's residence for purely Vietnamese cases, but the Provincial People's Court for divorces with foreign elements. The petition states grounds (Vietnamese law accepts a wide range of grounds, including no-fault grounds), positions on custody and property, and any preliminary relief sought (such as a non-removal order for the children, or interim spousal support).",
+        "**Step 2: Filing.** A divorce petition is filed at the competent court — typically the Regional People's Court of the spouse's residence for purely Vietnamese cases (the first-instance tier that replaced the District People's Courts on 1 July 2025), but the Provincial People's Court for divorces with foreign elements. The petition states grounds (Vietnamese law accepts a wide range of grounds, including no-fault grounds), positions on custody and property, and any preliminary relief sought (such as a non-removal order for the children, or interim spousal support).",
         "**Step 3: Mediation.** Vietnamese divorce procedure includes mandatory court-annexed mediation. The court convenes the parties and attempts to reconcile them; if reconciliation is not possible, the focus shifts to mediating the substantive issues (custody, property, support). Many divorces settle here.",
         "**Step 4: Evidentiary hearings.** If matters remain in dispute after mediation, the case proceeds to evidentiary hearings. The judge takes an active role in fact-finding; written evidence is filed in advance; witness testimony may be given in person or by video link. Hearings are typically less adversarial than in common-law systems.",
         "**Step 5: Judgment.** The court issues a written judgment dissolving the marriage and ruling on custody, property, and support. The judgment is binding once the appeal period (usually 15 days for parties present in Vietnam, longer for parties abroad) has passed without appeal — or until any appeal is decided.",
@@ -316,7 +316,7 @@ const arbitralAwards: ArticleData = {
         "**Required documents.** Article 423 of the Civil Procedure Code and Article IV of the New York Convention specify: the original or certified copy of the arbitral award and the arbitration agreement; certified Vietnamese translation of both; proof that the award is final and binding (typically a certificate from the issuing arbitral institution); evidence of service on the respondent; and the application itself, addressing each Article V ground.",
         "**Filing fees.** Modest by international standards — typically a percentage of the awarded amount with caps, often in the range of USD 500-5,000 depending on the value.",
         "**Hearing.** The court schedules a hearing typically 60-120 days after filing. The respondent has the opportunity to oppose recognition by raising Article V grounds. The hearing is generally focused: the court does not retry the merits of the dispute but reviews whether any Article V ground applies.",
-        "**Decision.** The court either grants or refuses recognition. Grants result in an enforcement order; refusals can be appealed to the High People's Court within 30 days.",
+        "**Decision.** The court either grants or refuses recognition. Grants result in an enforcement order; refusals can be appealed within 30 days (since the 1 July 2025 court reorganization, such appeals are heard by the appellate divisions of the Supreme People's Court rather than the former High People's Courts).",
       ],
     },
     {

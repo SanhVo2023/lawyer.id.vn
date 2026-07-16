@@ -9,6 +9,7 @@ import PullQuote from '@/components/insights/PullQuote'
 import KeyTakeaways from '@/components/insights/KeyTakeaways'
 import { generatePageMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata'
 import { articlesData, articleSlugs, DEFAULT_AUTHOR } from '@/data/insights'
+import { inlineBoldToHtml } from '@/lib/text'
 import { practiceAreasData } from '@/data/practice-areas'
 import { articlesIndex } from '@/data/insights-index'
 
@@ -37,7 +38,7 @@ export default async function InsightDetailPage({ params }: Props) {
   if (!a) notFound()
 
   const author = a.author ?? DEFAULT_AUTHOR
-  const isHenry = author === 'Henry Vo'
+  const isHenry = author === 'Vo Thien Hien'
 
   const relatedArticleEntries = a.relatedArticles
     .map((s) => articlesIndex[s])
@@ -59,7 +60,7 @@ export default async function InsightDetailPage({ params }: Props) {
       headline: a.title,
       datePublished: a.date,
       author: isHenry
-        ? { '@type': 'Person', name: 'Henry Vo', url: 'https://lawyer.id.vn/about' }
+        ? { '@type': 'Person', name: 'Vo Thien Hien', url: 'https://lawyer.id.vn/about' }
         : { '@type': 'Organization', name: author, url: 'https://www.apololawyers.com' },
       publisher: { '@type': 'LegalService', name: 'APOLO LAWYERS - Solicitors & Litigators', url: 'https://www.apololawyers.com' },
     },
@@ -92,9 +93,11 @@ export default async function InsightDetailPage({ params }: Props) {
               {/* Intro */}
               <div className="space-y-5 mb-12">
                 {a.intro.map((p, i) => (
-                  <p key={i} className="text-lg text-text-secondary leading-relaxed first:text-xl first:text-primary first:font-medium">
-                    {p}
-                  </p>
+                  <p
+                    key={i}
+                    className="text-lg text-text-secondary leading-relaxed first:text-xl first:text-primary first:font-medium"
+                    dangerouslySetInnerHTML={{ __html: inlineBoldToHtml(p) }}
+                  />
                 ))}
               </div>
 
@@ -109,11 +112,7 @@ export default async function InsightDetailPage({ params }: Props) {
                       <p
                         key={i}
                         className="text-lg text-text-secondary leading-relaxed"
-                        dangerouslySetInnerHTML={{
-                          __html: p
-                            .replace(/\*\*(.+?)\*\*/g, '<strong class="text-primary">$1</strong>')
-                            .replace(/\n/g, '<br />'),
-                        }}
+                        dangerouslySetInnerHTML={{ __html: inlineBoldToHtml(p) }}
                       />
                     ))}
                   </div>
@@ -148,9 +147,10 @@ export default async function InsightDetailPage({ params }: Props) {
                 <span className="text-xs uppercase tracking-[0.2em] text-accent font-medium font-[family-name:var(--font-inter)]">
                   Author Note
                 </span>
-                <p className="mt-2 text-base text-text-secondary leading-relaxed italic">
-                  {a.authorNote}
-                </p>
+                <p
+                  className="mt-2 text-base text-text-secondary leading-relaxed italic"
+                  dangerouslySetInnerHTML={{ __html: inlineBoldToHtml(a.authorNote) }}
+                />
               </aside>
 
               {/* Related */}

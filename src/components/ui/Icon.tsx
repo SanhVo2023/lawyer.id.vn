@@ -4,7 +4,17 @@
 // `currentColor`. Owner directive 2026-06-17: every icon must be transparent —
 // SVG is the reliable way to guarantee that.
 
-export type IconName = 'scales' | 'gavel' | 'globe' | 'contract' | 'handshake'
+export type IconName =
+  | 'scales'
+  | 'gavel'
+  | 'globe'
+  | 'contract'
+  | 'handshake'
+  | 'building'
+  | 'users'
+  | 'briefcase'
+  | 'shield'
+  | 'landmark'
 
 // Each icon is one or more SVG path `d` strings on a 24×24 viewBox.
 const PATHS: Record<IconName, string[]> = {
@@ -35,6 +45,41 @@ const PATHS: Record<IconName, string[]> = {
     'm21 3 1 11h-2',
     'M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3',
     'M3 4h8',
+  ],
+  // Office building (Lucide "building-2") — land & property
+  building: [
+    'M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z',
+    'M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2',
+    'M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2',
+    'M10 6h4',
+    'M10 10h4',
+    'M10 14h4',
+    'M10 18h4',
+  ],
+  // People / family (Lucide "users")
+  users: [
+    'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+    'M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+    'M22 21v-2a4 4 0 0 0-3-3.87',
+    'M16 3.13a4 4 0 0 1 0 7.75',
+  ],
+  // Briefcase (Lucide "briefcase") — corporate & commercial
+  briefcase: [
+    'M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16',
+    'M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z',
+  ],
+  // Shield (Lucide "shield") — criminal defense
+  shield: [
+    'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+  ],
+  // Landmark / institution (Lucide "landmark") — arbitration
+  landmark: [
+    'M10 18v-7',
+    'M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z',
+    'M14 18v-7',
+    'M18 18v-7',
+    'M3 22h18',
+    'M6 18v-7',
   ],
 }
 

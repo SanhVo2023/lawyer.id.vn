@@ -51,7 +51,7 @@ const civilLitigation: PracticeAreaData = {
 
   introduction: [
     'Civil litigation in Vietnam operates under the 2015 Civil Procedure Code, a framework that draws heavily on continental European civil-law traditions and differs in fundamental ways from common-law systems familiar to clients from the United States, the United Kingdom, Australia, or Singapore. There is no jury. There is no broad pre-trial discovery as practiced in the U.S. The judge takes an active inquisitorial role in fact-finding, evidence is filed before trial rather than presented dramatically at it, and the trial itself is often shorter and less adversarial than foreign clients expect. Understanding these structural differences is the first step in setting realistic expectations and building a winning strategy.',
-    "I represent foreign individuals, foreign-invested enterprises, and overseas corporations as plaintiffs and defendants in civil matters across Vietnam — at District People's Courts, Provincial People's Courts, and on appeal at the High People's Courts in Hanoi, Da Nang, and Ho Chi Minh City. My practice has handled disputes worth from a few thousand US dollars to claims exceeding several million, across sectors including manufacturing, real estate, professional services, technology, and consumer goods.",
+    "I represent foreign individuals, foreign-invested enterprises, and overseas corporations as plaintiffs and defendants in civil matters across Vietnam — at Regional People's Courts, Provincial People's Courts, and before the appellate divisions of the Supreme People's Court under the court structure in force since 1 July 2025. My practice has handled disputes worth from a few thousand US dollars to claims exceeding several million, across sectors including manufacturing, real estate, professional services, technology, and consumer goods.",
     "What makes a foreign client's civil case in Vietnam different is not only the procedural framework but the cross-border evidentiary requirements: foreign documents must be notarised, apostilled or legalised, and translated into Vietnamese by a sworn translator before they can be filed. Witnesses abroad may need to testify by video deposition arranged through diplomatic channels. Foreign judgments and contracts may need recognition. Each of these procedural steps takes time and requires careful planning — and a lawyer who has done it many times before.",
   ],
   whyItMatters: [
@@ -210,7 +210,7 @@ const civilLitigation: PracticeAreaData = {
         {
           title: 'Appellate representation',
           description:
-            "Appeals to the Provincial People's Court or High People's Court following an unfavourable first-instance judgment, including drafting appeal petitions and arguing before appellate panels.",
+            "Appeals to the Provincial People's Court or the appellate divisions of the Supreme People's Court following an unfavourable first-instance judgment, including drafting appeal petitions and arguing before appellate panels.",
         },
         {
           title: 'Cassation and reopening procedures',
@@ -345,7 +345,7 @@ const landAndProperty: PracticeAreaData = {
 
   keyLegalFramework: [
     {
-      code: 'Land Law 2024 (Law 31/2024/QH15, effective 2025)',
+      code: 'Land Law 2024 (Law 31/2024/QH15, effective 1 August 2024)',
       description:
         'The latest revision of the foundational statute governing land use rights, allocation, lease, transfer, and dispute resolution.',
     },

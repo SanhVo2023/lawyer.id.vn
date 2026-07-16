@@ -11,6 +11,7 @@ import LegalFrameworkBox from '@/components/practice-area/LegalFrameworkBox'
 import Icon from '@/components/ui/Icon'
 import { generatePageMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata'
 import { casesData, caseSlugs } from '@/data/experience'
+import { firstSentence, inlineBoldToHtml, truncateAtWord } from '@/lib/text'
 import { IMAGES } from '@/lib/images'
 
 type Props = {
@@ -23,7 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return {}
   return generatePageMetadata({
     title: c.title,
-    description: `Case study: ${c.title}. ${c.area} matter for a ${c.country} client. ${c.outcome.split('.')[0]}.`.slice(0, 160),
+    description: truncateAtWord(
+      `Case study: ${c.title}. ${c.area} matter for a client from ${c.country}. ${firstSentence(c.outcome)}`,
+    ),
     path: `/experience/${slug}`,
   })
 }
@@ -34,6 +37,17 @@ export function generateStaticParams() {
 
 function paragraphsFrom(text: string) {
   return text.split('\n\n').map((p) => p.trim()).filter(Boolean)
+}
+
+// Case-study bodies use the same `**bold**` markers as the insights data;
+// render them as <strong> instead of literal asterisks (QA-LID-043).
+function BodyParagraph({ text }: { text: string }) {
+  return (
+    <p
+      className="text-lg text-text-secondary leading-relaxed"
+      dangerouslySetInnerHTML={{ __html: inlineBoldToHtml(text) }}
+    />
+  )
 }
 
 export default async function ExperienceDetailPage({ params }: Props) {
@@ -53,7 +67,7 @@ export default async function ExperienceDetailPage({ params }: Props) {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: c.title,
-      author: { '@type': 'Person', name: 'Henry Vo' },
+      author: { '@type': 'Person', name: 'Vo Thien Hien' },
     },
   ]
 
@@ -139,7 +153,7 @@ export default async function ExperienceDetailPage({ params }: Props) {
                 </div>
                 <div className="space-y-5">
                   {paragraphsFrom(c.challenge).map((p, i) => (
-                    <p key={i} className="text-lg text-text-secondary leading-relaxed">{p}</p>
+                    <BodyParagraph key={i} text={p} />
                   ))}
                 </div>
               </div>
@@ -153,7 +167,7 @@ export default async function ExperienceDetailPage({ params }: Props) {
                 </div>
                 <div className="space-y-5">
                   {paragraphsFrom(c.approach).map((p, i) => (
-                    <p key={i} className="text-lg text-text-secondary leading-relaxed">{p}</p>
+                    <BodyParagraph key={i} text={p} />
                   ))}
                 </div>
               </div>
@@ -167,7 +181,7 @@ export default async function ExperienceDetailPage({ params }: Props) {
                 </div>
                 <div className="space-y-5">
                   {paragraphsFrom(c.outcome).map((p, i) => (
-                    <p key={i} className="text-lg text-text-secondary leading-relaxed">{p}</p>
+                    <BodyParagraph key={i} text={p} />
                   ))}
                 </div>
               </div>

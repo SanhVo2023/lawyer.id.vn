@@ -24,6 +24,9 @@ const affiliations = [
     src: '/asset/fl-gle.png',
     alt: 'Global Law Experts',
     href: undefined,
+    // Dark-blue globe mark disappears into the navy footer — render on a light
+    // chip so the logo stays legible (QA-LID-062/063).
+    chip: true,
   },
 ]
 
@@ -62,7 +65,7 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <div className="flex flex-col">
               <span className="font-[family-name:var(--font-heading)] text-xl text-white tracking-[0.1em]">
-                HENRY VO
+                VO THIEN HIEN
               </span>
               <span className="font-[family-name:var(--font-inter)] text-[10px] uppercase tracking-[0.3em] text-accent/70 mt-1">
                 Vietnamese Lawyer for International Clients
@@ -198,13 +201,19 @@ export default function Footer() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 items-center justify-items-center">
             {affiliations.map((a) => {
               const inner = (
-                <div className="group flex h-14 w-full items-center justify-center">
+                <div
+                  className={`group flex h-14 w-full items-center justify-center${
+                    'chip' in a && a.chip ? ' rounded-sm bg-white/90 px-3 py-1.5' : ''
+                  }`}
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={a.src}
                     alt={a.alt}
                     loading="lazy"
-                    className="h-14 w-auto max-w-full object-contain opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+                    className={`w-auto max-w-full object-contain opacity-90 transition-opacity duration-300 group-hover:opacity-100 ${
+                      'chip' in a && a.chip ? 'h-11' : 'h-14'
+                    }`}
                   />
                 </div>
               )
@@ -243,15 +252,17 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6 py-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-white/40 font-[family-name:var(--font-inter)]">
-            &copy; {new Date().getFullYear()} Henry Vo (Vo Thien Hien) — Apolo Lawyers. All rights reserved.
+            &copy; {new Date().getFullYear()} Vo Thien Hien — Apolo Lawyers. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy-policy" className="text-xs text-white/40 hover:text-accent transition-colors font-[family-name:var(--font-inter)]">
               Privacy Policy
             </Link>
-            <Link href="/sitemap.xml" className="text-xs text-white/40 hover:text-accent transition-colors font-[family-name:var(--font-inter)]">
+            {/* Plain <a>: /sitemap.xml is a metadata route, not an app page — a
+                next/link here triggers an RSC prefetch that 404s on every page. */}
+            <a href="/sitemap.xml" className="text-xs text-white/40 hover:text-accent transition-colors font-[family-name:var(--font-inter)]">
               Sitemap
-            </Link>
+            </a>
           </div>
         </div>
       </div>

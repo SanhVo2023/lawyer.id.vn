@@ -16,9 +16,8 @@ const guidesData: Record<string, {
     title: 'Understanding Vietnam\'s Court System',
     description: 'How Vietnamese courts are organized and what to expect as a foreign litigant.',
     content: [
-      'Vietnam\'s court system is organized in a hierarchical structure with four levels: District People\'s Courts, Provincial People\'s Courts, High People\'s Courts (in Hanoi, Da Nang, and Ho Chi Minh City), and the Supreme People\'s Court.',
+      'Since 1 July 2025, under Law No. 81/2025/QH15 on the Organization of People\'s Courts, Vietnam\'s court system is organized in a three-tier structure: Regional People\'s Courts (which replaced the former District People\'s Courts as the first-instance courts for most matters), Provincial People\'s Courts, and the Supreme People\'s Court. The former High People\'s Courts were abolished in the same reorganization.',
       'For foreign litigants, most first-instance cases are heard at the Provincial People\'s Court level, which has jurisdiction over cases with foreign elements. Understanding this jurisdictional rule is important for planning your legal strategy.',
-      'Content will be expanded from CMS with 2,000-3,000 words of comprehensive, accessible content.',
     ],
   },
   'civil-procedure': {
@@ -26,7 +25,6 @@ const guidesData: Record<string, {
     description: 'Step-by-step overview of civil proceedings from filing to enforcement.',
     content: [
       'Civil litigation in Vietnam follows the Civil Procedure Code, which governs the process from filing a claim through trial and enforcement. The procedure differs from common law systems in several important ways.',
-      'Content will be expanded from CMS.',
     ],
   },
   'foreign-ownership': {
@@ -34,7 +32,6 @@ const guidesData: Record<string, {
     description: 'What foreigners can and cannot own, and how to protect your investment.',
     content: [
       'Vietnam\'s land law operates on the principle that all land belongs to the state. Individuals and organizations hold "land use rights" rather than ownership. For foreigners, the rules are more restrictive but still allow meaningful property investment.',
-      'Content will be expanded from CMS.',
     ],
   },
   'dispute-resolution': {
@@ -42,7 +39,6 @@ const guidesData: Record<string, {
     description: 'Comparing litigation, arbitration, and mediation for international disputes.',
     content: [
       'When disputes arise in Vietnam, foreign parties have several resolution options: negotiation, mediation, arbitration, and litigation. Each has distinct advantages and is suited to different types of disputes.',
-      'Content will be expanded from CMS.',
     ],
   },
   'contract-law': {
@@ -50,7 +46,6 @@ const guidesData: Record<string, {
     description: 'Essential contract law principles that differ from common law jurisdictions.',
     content: [
       'Vietnam\'s Civil Code governs contract law and contains principles that may surprise businesses from common law jurisdictions. Understanding these differences before entering contracts with Vietnamese parties is essential.',
-      'Content will be expanded from CMS.',
     ],
   },
   'labor-law': {
@@ -58,7 +53,6 @@ const guidesData: Record<string, {
     description: 'Employment regulations, termination rules, and compliance requirements.',
     content: [
       'Vietnam\'s Labor Code provides strong protections for employees. Foreign employers operating in Vietnam must comply with these regulations, which include restrictions on termination, mandatory benefits, and work permit requirements for foreign staff.',
-      'Content will be expanded from CMS.',
     ],
   },
   'family-law': {
@@ -66,7 +60,6 @@ const guidesData: Record<string, {
     description: 'Family law framework for marriages and divorces involving foreign nationals.',
     content: [
       'Vietnam\'s Law on Marriage and Family governs marriages, divorces, and child custody. When a foreign national is involved, these matters take on additional complexity, including questions of jurisdiction and applicable law.',
-      'Content will be expanded from CMS.',
     ],
   },
 }
@@ -110,7 +103,7 @@ export default async function LegalGuideDetailPage({ params }: Props) {
       '@type': 'Article',
       headline: guide.title,
       description: guide.description,
-      author: { '@type': 'Person', name: 'Henry Vo' },
+      author: { '@type': 'Person', name: 'Vo Thien Hien' },
     },
   ]
 

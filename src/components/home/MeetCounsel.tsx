@@ -81,7 +81,7 @@ export default function MeetCounsel() {
 
             <div className="mt-6 space-y-4 text-base text-text-secondary leading-relaxed">
               <p>
-                Henry Vo ({IDENTITY.vietnameseName}) is a Vietnamese licensed lawyer with over{' '}
+                Vo Thien Hien ({IDENTITY.vietnameseName}) is a Vietnamese licensed lawyer with over{' '}
                 {IDENTITY.yearsExperience} years of legal practice experience in Vietnam. He has led{' '}
                 {IDENTITY.firmShort} as Managing Partner since {IDENTITY.managingPartnerSince},
                 advising and representing foreign clients, international businesses and expatriates

@@ -176,7 +176,7 @@ export default function ContactForm() {
       </Button>
 
       <p className="text-xs text-text-secondary">
-        Your information is kept strictly confidential and protected by attorney-client privilege.
+        Your information is kept strictly confidential.
       </p>
     </form>
   )

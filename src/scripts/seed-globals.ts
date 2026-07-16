@@ -35,7 +35,7 @@ async function main() {
     ],
     address1: `${IDENTITY.offices[0].label}: ${IDENTITY.offices[0].lines.join(', ')}`,
     address2: `${IDENTITY.offices[1].label}: ${IDENTITY.offices[1].lines.join(', ')}`,
-    copyright: `© ${year} Henry Vo (Vo Thien Hien) — Apolo Lawyers. All rights reserved.`,
+    copyright: `© ${year} Vo Thien Hien (Vo Thien Hien) — Apolo Lawyers. All rights reserved.`,
   }
 
   const updated = await payload.updateGlobal({ slug: 'footer', data: data as never })

@@ -6,10 +6,11 @@ import Badge from '@/components/ui/Badge'
 import ContactCTA from '@/components/ContactCTA'
 import { generatePageMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata'
 import { casesData } from '@/data/experience'
+import { firstSentence } from '@/lib/text'
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Representative Experience',
-  description: 'Selected international matters handled by Henry Vo: contract disputes, international divorce, joint ventures, arbitration, and criminal defense involving foreign clients in Vietnam.',
+  description: 'Selected international matters handled by Vo Thien Hien: contract disputes, international divorce, joint ventures, arbitration, and criminal defense involving foreign clients in Vietnam.',
   path: '/experience',
 })
 
@@ -22,7 +23,7 @@ const experiences = Object.entries(casesData)
     country: c.country,
     area: c.area,
     year: c.year,
-    outcome: c.outcome.split('.')[0] + '.',
+    outcome: firstSentence(c.outcome),
   }))
   .sort((a, b) => b.year - a.year)
 

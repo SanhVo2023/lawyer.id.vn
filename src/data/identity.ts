@@ -10,7 +10,7 @@
  */
 
 export const IDENTITY = {
-  name: 'Henry Vo',
+  name: 'Vo Thien Hien',
   vietnameseName: 'Vo Thien Hien',
   title: 'Managing Partner',
   firm: 'APOLO LAWYERS - Solicitors & Litigators',
@@ -65,7 +65,9 @@ export const IDENTITY = {
         'Thanh My Tay Ward, Ho Chi Minh City, Vietnam',
       ],
       phones: [
-        { label: 'Office', display: '(+8428) 35 059 349', tel: '+842835059349' },
+        // Canonical form per address.txt BRANCH_EN_PHONE_1 (dot separators,
+        // matching the head-office number's style).
+        { label: 'Office', display: '(+8428) 35.059.349', tel: '+842835059349' },
         { label: 'Direct', display: '(+84) 903.419.479', tel: '+84903419479' },
       ],
     },

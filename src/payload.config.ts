@@ -169,7 +169,7 @@ export default buildConfig({
       ],
       uploadsCollection: 'media',
       generateTitle: ({ doc }) =>
-        `${typeof doc?.title === 'string' ? doc.title : 'Henry Vo'} | International Lawyer in Vietnam`,
+        `${typeof doc?.title === 'string' ? doc.title : 'Vo Thien Hien'} | International Lawyer in Vietnam`,
       generateDescription: ({ doc }) =>
         typeof doc?.excerpt === 'string' ? doc.excerpt : '',
     }),
