@@ -1,23 +1,31 @@
-import dns from 'node:dns'
 import type { NextConfig } from 'next'
 import { withPayload } from '@payloadcms/next/withPayload'
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare'
 
-// Force IPv4 first — fixes Supabase IPv6-only DNS resolution on some networks
-dns.setDefaultResultOrder('ipv4first')
+initOpenNextCloudflareForDev({ remoteBindings: false })
+const siteOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000')
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ['jose'],
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev',
-        // Covers both the curated /lawyer.id.vn/** assets and Payload Media
-        // uploads stored at the R2 bucket root (no prefix in s3Storage).
-        pathname: '/**',
+        protocol: siteOrigin.protocol === 'http:' ? 'http' : 'https',
+        hostname: siteOrigin.hostname,
+        port: siteOrigin.port,
+        pathname: '/api/media/file/**',
       },
+
     ],
+  },
+  // Generate pages serially against the local D1 rehearsal.
+  experimental: {
+    cpus: 1,
+    staticGenerationMinPagesPerWorker: 1000,
+    staticGenerationMaxConcurrency: 1,
+    staticGenerationRetryCount: 3,
   },
 }
 
-export default withPayload(nextConfig)
+export default withPayload(nextConfig, { devBundleServerPackages: false })

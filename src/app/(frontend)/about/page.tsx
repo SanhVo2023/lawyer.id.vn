@@ -15,7 +15,7 @@ import { IDENTITY } from '@/data/identity'
 export const metadata: Metadata = generatePageMetadata({
   title: 'About Vo Thien Hien',
   description:
-    'Vo Thien Hien (Vo Thien Hien) — Managing Partner of Apolo Lawyers since 2018. Vietnamese lawyer with over 20 years of practice representing foreign clients in Vietnam across civil litigation, corporate, family law, criminal defence, and arbitration.',
+    'Vo Thien Hien (Vo Thien Hien) — Managing Partner of Jurion & Partners since 2018. Vietnamese lawyer with over 20 years of practice representing foreign clients in Vietnam across civil litigation, corporate, family law, criminal defence, and arbitration.',
   path: '/about',
 })
 
@@ -40,9 +40,10 @@ const timeline = [
   },
   {
     year: 'Since 2018',
-    title: 'Managing Partner, Apolo Lawyers',
-    description:
-      'Has led Apolo Lawyers as Managing Partner since 2018, overseeing legal strategy, case management, and professional direction across the firm.',
+    title: `Managing Partner, ${IDENTITY.firmShort}`,
+    // The site's one succession statement (brand standard 24/11/2026, his wording),
+    // word for word as in the November 2026 release.
+    description: `Oversees legal strategy, case management and professional direction at ${IDENTITY.firmShort}, formerly known as ${IDENTITY.firmFormerName}.`,
   },
   {
     year: 'Arbitration',
@@ -93,7 +94,7 @@ export default function AboutPage() {
       ...generatePersonJsonLd(),
       '@type': ['Person', 'Attorney', 'ProfilePage'],
       description:
-        'Vo Thien Hien (Vo Thien Hien) is the Managing Partner of Apolo Lawyers since 2018, with over 20 years of legal practice in Vietnam representing foreign clients in civil litigation, corporate law, family law, criminal defence, and arbitration.',
+        'Vo Thien Hien (Vo Thien Hien) is the Managing Partner of Jurion & Partners since 2018, with over 20 years of legal practice in Vietnam representing foreign clients in civil litigation, corporate law, family law, criminal defence, and arbitration.',
     },
   ]
 
@@ -739,12 +740,12 @@ export default function AboutPage() {
           <p className="text-sm text-text-secondary font-[family-name:var(--font-inter)]">
             Vo Thien Hien is the Managing Partner of{' '}
             <a
-              href="https://www.apololawyers.com"
+              href={IDENTITY.firmUrl}
               className="text-accent hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Apolo Lawyers
+              {IDENTITY.firmShort}
             </a>
             . Find more lawyers at{' '}
             <a

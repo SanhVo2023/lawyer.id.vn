@@ -1,12 +1,15 @@
 import type { CollectionConfig } from 'payload'
+import { publicationStaff } from '../lib/publication-access'
 
 export const Experience: CollectionConfig = {
   slug: 'experience',
   admin: {
     useAsTitle: 'title',
   },
+  // Staff only since 18/11/2026: the case studies are unsourced and withdrawn
+  // from the public site (review audit, standing check S8).
   access: {
-    read: () => true,
+    read: publicationStaff,
   },
   fields: [
     {

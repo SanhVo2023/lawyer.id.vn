@@ -1,0 +1,392 @@
+{
+  "note": "Preserved artwork references and flags; hosting changes do not approve identity, location, rights or factual claims.",
+  "flagSource": "https://flagpedia.net/download/api",
+  "items": [
+    {
+      "flagCode": "au",
+      "sourceURL": "https://flagcdn.com/au.svg",
+      "path": "/images/flags/au.svg",
+      "sha256": "b826e039804d5cf313bd7e22a40ea2239e8e22ddba7c19a8787dfaad1dda71aa",
+      "bytes": 1307
+    },
+    {
+      "flagCode": "ca",
+      "sourceURL": "https://flagcdn.com/ca.svg",
+      "path": "/images/flags/ca.svg",
+      "sha256": "3cd6c2b9fe12bc0617ef4374b570ad87920bae757a95b104384fc301352c6942",
+      "bytes": 658
+    },
+    {
+      "flagCode": "ch",
+      "sourceURL": "https://flagcdn.com/ch.svg",
+      "path": "/images/flags/ch.svg",
+      "sha256": "a5ec3bbf0f3e686ea05ae17f51e8f3a287ad332217b679bbd393842b7d427859",
+      "bytes": 183
+    },
+    {
+      "flagCode": "cn",
+      "sourceURL": "https://flagcdn.com/cn.svg",
+      "path": "/images/flags/cn.svg",
+      "sha256": "ce797608958527808601798df00691aced6120bd600c0624161230020229dc99",
+      "bytes": 536
+    },
+    {
+      "flagCode": "de",
+      "sourceURL": "https://flagcdn.com/de.svg",
+      "path": "/images/flags/de.svg",
+      "sha256": "595d7718f6a22e5ea9de0cbbcabd857ac1892f4a6c81beb1ef936050193d9323",
+      "bytes": 186
+    },
+    {
+      "flagCode": "es",
+      "sourceURL": "https://flagcdn.com/es.svg",
+      "path": "/images/flags/es.svg",
+      "sha256": "d672868d51fc5b4f2d76f510c9360a4401bdb3ca805349bd04cb4ba277d5b379",
+      "bytes": 153035
+    },
+    {
+      "flagCode": "fr",
+      "sourceURL": "https://flagcdn.com/fr.svg",
+      "path": "/images/flags/fr.svg",
+      "sha256": "09645c97a47436337d63cd54625200542c65e0e1c83b774a58c9d28d0555b0e7",
+      "bytes": 191
+    },
+    {
+      "flagCode": "gb",
+      "sourceURL": "https://flagcdn.com/gb.svg",
+      "path": "/images/flags/gb.svg",
+      "sha256": "42f04826dd7a76e4ecdc9a55fb4a774a26e03a425ca1363628bb1c6f6ea1a87e",
+      "bytes": 553
+    },
+    {
+      "flagCode": "in",
+      "sourceURL": "https://flagcdn.com/in.svg",
+      "path": "/images/flags/in.svg",
+      "sha256": "ea9966697a16e75d64b4e6a9a468009944bd336e8098a34839033eb641329fcc",
+      "bytes": 720
+    },
+    {
+      "flagCode": "it",
+      "sourceURL": "https://flagcdn.com/it.svg",
+      "path": "/images/flags/it.svg",
+      "sha256": "7f818fa8e36ca606a8cbd35106fd7d277f094f10f2aa1f7a0585421a20e37070",
+      "bytes": 202
+    },
+    {
+      "flagCode": "jp",
+      "sourceURL": "https://flagcdn.com/jp.svg",
+      "path": "/images/flags/jp.svg",
+      "sha256": "e8e6f6e75bc02eeb35e5904edc13df9b5990da70ac1ff1daa7a9fcc61c709a03",
+      "bytes": 160
+    },
+    {
+      "flagCode": "kr",
+      "sourceURL": "https://flagcdn.com/kr.svg",
+      "path": "/images/flags/kr.svg",
+      "sha256": "4e0b6d5fa63e2fc1c3d86fda025a4c2129e52d5fc6551d8355e9385dd2d88f4b",
+      "bytes": 817
+    },
+    {
+      "flagCode": "my",
+      "sourceURL": "https://flagcdn.com/my.svg",
+      "path": "/images/flags/my.svg",
+      "sha256": "1d3284c77094859fb63c1880af4f8f9a3916935a12faae060678c6e3455e956d",
+      "bytes": 662
+    },
+    {
+      "flagCode": "nl",
+      "sourceURL": "https://flagcdn.com/nl.svg",
+      "path": "/images/flags/nl.svg",
+      "sha256": "2f7463573cdc3a0f7760c18459a3280d9272d1e6b2060909f12b95644e4fd545",
+      "bytes": 200
+    },
+    {
+      "flagCode": "nz",
+      "sourceURL": "https://flagcdn.com/nz.svg",
+      "path": "/images/flags/nz.svg",
+      "sha256": "aa29843a365d4eb21d35932172232d7d591a35fc51ac95c040c356f0f16c447e",
+      "bytes": 1746
+    },
+    {
+      "flagCode": "se",
+      "sourceURL": "https://flagcdn.com/se.svg",
+      "path": "/images/flags/se.svg",
+      "sha256": "426348d99d9cace2df6eaa6d6766d5a5ac21bb65a504a4ed974486cf96156b8f",
+      "bytes": 172
+    },
+    {
+      "flagCode": "sg",
+      "sourceURL": "https://flagcdn.com/sg.svg",
+      "path": "/images/flags/sg.svg",
+      "sha256": "d8782c5cc56587009a4939e9c0a95402001114eacda264417cd8f1678ff9329d",
+      "bytes": 550
+    },
+    {
+      "flagCode": "th",
+      "sourceURL": "https://flagcdn.com/th.svg",
+      "path": "/images/flags/th.svg",
+      "sha256": "6b5a7a862ef01de1efd7ca3526655609ef7b05cd2ee6e14eacc0436bb93da555",
+      "bytes": 201
+    },
+    {
+      "flagCode": "tw",
+      "sourceURL": "https://flagcdn.com/tw.svg",
+      "path": "/images/flags/tw.svg",
+      "sha256": "5e68330a1f2a298257ebbd3201512e8f947a688f4ff395df802ef7f15aeeb79b",
+      "bytes": 397
+    },
+    {
+      "flagCode": "us",
+      "sourceURL": "https://flagcdn.com/us.svg",
+      "path": "/images/flags/us.svg",
+      "sha256": "e1792c011daad918fdbd99a21f7f46fd71018ffd052af5a7d7faf9954d593e31",
+      "bytes": 765
+    },
+    {
+      "flagCode": "vn",
+      "sourceURL": "https://flagcdn.com/vn.svg",
+      "path": "/images/flags/vn.svg",
+      "sha256": "bd236e52dc564431ea569bca0a7b81ae8e8663675cb24a7b6da43ff926cc147c",
+      "bytes": 194
+    },
+    {
+      "imageKey": "aboutHeroCinematic",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/hero/about-hero-cinematic-d3f6171a.webp",
+      "path": "/images/legacy/about-hero-cinematic-d3f6171a.webp",
+      "sha256": "0701bb65fe21fb4993caaebaa2a19f0f582d5d125aadf2b0542d034620b8414d",
+      "bytes": 96204
+    },
+    {
+      "imageKey": "aboutMrHienBookshelf",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/content/about-mr-hien-bookshelf-a3c12483.webp",
+      "path": "/images/legacy/about-mr-hien-bookshelf-a3c12483.webp",
+      "sha256": "52d1be78a4dc4bd2244937a8df4db8736e6132530c506a9cad7806667fe75ce8",
+      "bytes": 83144
+    },
+    {
+      "imageKey": "aboutMrHienDesk",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/content/about-mr-hien-desk-aa34292a.webp",
+      "path": "/images/legacy/about-mr-hien-desk-aa34292a.webp",
+      "sha256": "63b67df8ed6112540ce8af4581672021a4ac1b461f0f21334b3403db08e04218",
+      "bytes": 78300
+    },
+    {
+      "imageKey": "aboutMrHienMeeting",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/content/about-mr-hien-meeting-8da1a0ce.webp",
+      "path": "/images/legacy/about-mr-hien-meeting-8da1a0ce.webp",
+      "sha256": "ef8c5c8ff982abfce118f4f7951fac7e4f9d5d9d10ccb1a33983fe157732d337",
+      "bytes": 70890
+    },
+    {
+      "imageKey": "aboutMrHienSpeaking",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/content/about-mr-hien-speaking-83496b7e.webp",
+      "path": "/images/legacy/about-mr-hien-speaking-83496b7e.webp",
+      "sha256": "47738e9d9c56a08cc5309f9f04e3867b1895add36ee0b38f1d60e7a8c4cc014c",
+      "bytes": 64526
+    },
+    {
+      "imageKey": "aboutMrHienWalking",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/content/about-mr-hien-walking-03d3b959.webp",
+      "path": "/images/legacy/about-mr-hien-walking-03d3b959.webp",
+      "sha256": "461847c2411a4524c46318ed51ca7b337a365e71a442989a5dd8953793667777",
+      "bytes": 66830
+    },
+    {
+      "imageKey": "articleHeroExpat",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/content/article-hero-expat-2cdb278e.webp",
+      "path": "/images/legacy/article-hero-expat-2cdb278e.webp",
+      "sha256": "d1fa6c93842dedd52b5fd4d965831e11d2d6c42700e9d7516b5b9cbb8b845201",
+      "bytes": 207064
+    },
+    {
+      "imageKey": "articleHeroInvestor",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/content/article-hero-investor-ba01593f.webp",
+      "path": "/images/legacy/article-hero-investor-ba01593f.webp",
+      "sha256": "d1130c0a55fc61a64e766762f4e9580f259ec95059c70595c80b5a2868658962",
+      "bytes": 84156
+    },
+    {
+      "imageKey": "bgOfficeTexture",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/background/bg-office-texture-de13c103.webp",
+      "path": "/images/legacy/bg-office-texture-de13c103.webp",
+      "sha256": "1cd0808e3b5195062e89b688459cbe073f95490073a9476d5f852e22e0bf63b6",
+      "bytes": 112938
+    },
+    {
+      "imageKey": "bgPatternMeridians",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/background/bg-pattern-meridians-106fd87e.webp",
+      "path": "/images/legacy/bg-pattern-meridians-106fd87e.webp",
+      "sha256": "8f6ac8e4e6d2b93421b79661314557ec54f9bf57d8a11365e297d73af6318bcb",
+      "bytes": 294928
+    },
+    {
+      "imageKey": "bgSectionDivider1",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/background/bg-section-divider-1-772d6688.webp",
+      "path": "/images/legacy/bg-section-divider-1-772d6688.webp",
+      "sha256": "c6b543688ebb45840cb1800172b5939b9448ba5453414977839ecb3207aaef89",
+      "bytes": 24402
+    },
+    {
+      "imageKey": "bgSectionDivider2",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/background/bg-section-divider-2-82282ad6.webp",
+      "path": "/images/legacy/bg-section-divider-2-82282ad6.webp",
+      "sha256": "53c0a809a47f05c758df5ad6244147c70bc66e958b7ddad00e7f8e68277d344e",
+      "bytes": 45770
+    },
+    {
+      "imageKey": "caseCrossBorderFlow",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/content/case-cross-border-flow-c2916624.webp",
+      "path": "/images/legacy/case-cross-border-flow-c2916624.webp",
+      "sha256": "1b3b5690d32762a65bdd48012905b4ffc5efd1f6f3423cd914ce84245e6165a9",
+      "bytes": 53424
+    },
+    {
+      "imageKey": "caseDocumentSigning",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/content/case-document-signing-4fdb5944.webp",
+      "path": "/images/legacy/case-document-signing-4fdb5944.webp",
+      "sha256": "366abf101a8c799dc82e4ff6b4abd18a0c38745e5726ead187a8cefd0710791c",
+      "bytes": 64348
+    },
+    {
+      "imageKey": "heroAboutPortrait",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/hero/hero-about-portrait-e426b4ab.webp",
+      "path": "/images/legacy/hero-about-portrait-e426b4ab.webp",
+      "sha256": "184a8cb5185187e3c3cf3d16653497aa90d6a4fbedb162eac9194b6329ddb39b",
+      "bytes": 76274
+    },
+    {
+      "imageKey": "heroHome",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/hero/hero-home-9a98774e.webp",
+      "path": "/images/legacy/hero-home-9a98774e.webp",
+      "sha256": "2d03df523011fb55340baa3f1384ff1cac5028a00c649c094bcbbd927dbe9897",
+      "bytes": 110424
+    },
+    {
+      "imageKey": "heroInternationalClients",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/hero/hero-international-clients-afb2eea8.webp",
+      "path": "/images/legacy/hero-international-clients-afb2eea8.webp",
+      "sha256": "cc0aaee21d692e07d8d77c0a16a029b328f4eb179253f8735e5bcbf2cb592faf",
+      "bytes": 123506
+    },
+    {
+      "imageKey": "iconContract",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/icon/icon-contract-c1b3320d.webp",
+      "path": "/images/legacy/icon-contract-c1b3320d.webp",
+      "sha256": "b2e617ca518d26c477bc06b1c851949eb36226056619bd7cae99911f6ebfbeae",
+      "bytes": 41818
+    },
+    {
+      "imageKey": "iconFavicon",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/icon/icon-favicon-b008b699.webp",
+      "path": "/images/legacy/icon-favicon-b008b699.webp",
+      "sha256": "775eec4e4ff27f73a8e4b3fb6f95ee861878609b5b5d5046a9c2d1b3fdc23d8e",
+      "bytes": 25222
+    },
+    {
+      "imageKey": "iconGavel",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/icon/icon-gavel-7c512f4b.webp",
+      "path": "/images/legacy/icon-gavel-7c512f4b.webp",
+      "sha256": "b41152385ab940294323d3d0c9de213b9c3bcee753292e1cd521062a4785a51a",
+      "bytes": 54918
+    },
+    {
+      "imageKey": "iconGlobe",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/icon/icon-globe-bf1be779.webp",
+      "path": "/images/legacy/icon-globe-bf1be779.webp",
+      "sha256": "65848a3070cdfa276fa81edb68b7812672c198b39e9e4454d156e3437bfddb3d",
+      "bytes": 69298
+    },
+    {
+      "imageKey": "iconHandshake",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/icon/icon-handshake-910b9149.webp",
+      "path": "/images/legacy/icon-handshake-910b9149.webp",
+      "sha256": "f9c9a2b847ee59eba6d8bc0f5be8498a8814c02a28b53f0ad46e5c2f6e6afc28",
+      "bytes": 32666
+    },
+    {
+      "imageKey": "iconScales",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/icon/icon-scales-fece7b9a.webp",
+      "path": "/images/legacy/icon-scales-fece7b9a.webp",
+      "sha256": "5ef3df75a87336a79c8ac41f418d240d37f0b5f924ef49bb67b3a6375e60b561",
+      "bytes": 52428
+    },
+    {
+      "imageKey": "infographicCourtSystem",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/content/infographic-court-system-96144862.webp",
+      "path": "/images/legacy/infographic-court-system-96144862.webp",
+      "sha256": "d7304c9a9a90ae6ee6e3fafccb1c77a1a74344074e940ce09ddc2155bf61c2c5",
+      "bytes": 29584
+    },
+    {
+      "imageKey": "infographicDisputeResolution",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/content/infographic-dispute-resolution-dd0fd788.webp",
+      "path": "/images/legacy/infographic-dispute-resolution-dd0fd788.webp",
+      "sha256": "718a088a23aa72b30fa57ad263ea9f935a037d87668effd41d8d0c61f1ebb3ad",
+      "bytes": 21638
+    },
+    {
+      "imageKey": "ogDefault",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/og/og-default-760157f0.webp",
+      "path": "/images/legacy/og-default-760157f0.webp",
+      "sha256": "45ec541f439e5ceae92efa2ef567a97ef43bb1ef109c3fa2eae47807dde8e4af",
+      "bytes": 14224
+    },
+    {
+      "imageKey": "practiceArbitration",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/hero/practice-arbitration-hero-11f50a5d.webp",
+      "path": "/images/legacy/practice-arbitration-hero-11f50a5d.webp",
+      "sha256": "1abe1327ac342cf77152e32d288619b213064a29682dd4436e77566b2209bef9",
+      "bytes": 103064
+    },
+    {
+      "imageKey": "practiceCivilLitigation",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/hero/practice-civil-litigation-hero-6fdc55d4.webp",
+      "path": "/images/legacy/practice-civil-litigation-hero-6fdc55d4.webp",
+      "sha256": "699ac83fc0f80f8d084c9c3f628114276c197b4f406c31f8c3479e94391f1c9f",
+      "bytes": 143834
+    },
+    {
+      "imageKey": "practiceCorporate",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/hero/practice-corporate-hero-af96e83d.webp",
+      "path": "/images/legacy/practice-corporate-hero-af96e83d.webp",
+      "sha256": "302a106f888cf411621450b73fe91945ab22fa439408286e230df958a2807c68",
+      "bytes": 188720
+    },
+    {
+      "imageKey": "practiceCriminalDefense",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/hero/practice-criminal-defense-hero-e5f66da3.webp",
+      "path": "/images/legacy/practice-criminal-defense-hero-e5f66da3.webp",
+      "sha256": "7403a17f94966a9c96b517a71ec049fe2f32444f3bb7c35c53a02da355dd1120",
+      "bytes": 111530
+    },
+    {
+      "imageKey": "practiceFamilyDivorce",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/hero/practice-family-divorce-hero-5fff892a.webp",
+      "path": "/images/legacy/practice-family-divorce-hero-5fff892a.webp",
+      "sha256": "159f9951c5ddebe7d4b175559529143bbcb6f6a24c77bcc1c8160f592e64a782",
+      "bytes": 101102
+    },
+    {
+      "imageKey": "practiceLaborEmployment",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/hero/practice-labor-employment-hero-b70bb84a.webp",
+      "path": "/images/legacy/practice-labor-employment-hero-b70bb84a.webp",
+      "sha256": "533c1651daa776e52483eb2db88d3363ade37bf64539e640abdd38959d7b4ed2",
+      "bytes": 79908
+    },
+    {
+      "imageKey": "practiceLandProperty",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/hero/practice-land-property-hero-14d4e92e.webp",
+      "path": "/images/legacy/practice-land-property-hero-14d4e92e.webp",
+      "sha256": "4283f14cbc3316412cdea9ddb925d643c8a0d8a24f14ed7e7d8aa0672c06a2a4",
+      "bytes": 214818
+    },
+    {
+      "imageKey": "practiceOverview",
+      "sourceURL": "https://pub-ebe397ad6fc946888f5c9aacc3cc48bb.r2.dev/lawyer.id.vn/hero/practice-overview-hero-30afe367.webp",
+      "path": "/images/legacy/practice-overview-hero-30afe367.webp",
+      "sha256": "d90c173e233924b4e5b7b017ba28d8e968536f282cb25e9010203f3465f071d1",
+      "bytes": 64152
+    }
+  ],
+  "recoveredAt": "2026-10-19T22:02:38.763Z"
+}

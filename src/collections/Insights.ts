@@ -1,14 +1,25 @@
 import type { CollectionConfig } from 'payload'
+import { publicationStaff, publishedOrStaff } from '../lib/publication-access'
 
 export const Insights: CollectionConfig = {
   slug: 'insights',
   admin: {
     useAsTitle: 'title',
+    defaultColumns: ['title', '_status', 'category', 'publishedDate'],
+    description: 'Save Draft keeps revisions private. Publish makes this article public; Unpublish withdraws it. Review legal accuracy, byline and media before publication.',
   },
   access: {
-    read: () => true,
+    read: publishedOrStaff,
+    create: publicationStaff,
+    update: publicationStaff,
+    delete: publicationStaff,
+    readVersions: publicationStaff,
   },
+  versions: { drafts: { validate: true }, maxPerDoc: 50 },
   fields: [
+    { name: 'authorName', type: 'text', admin: { position: 'sidebar', description: 'Use the actual author. Leave blank to omit the public byline.' } },
+    { name: 'readingTime', type: 'text', admin: { position: 'sidebar', description: 'Optional reading-time label, for example 8 min.' } },
+    { name: 'legacyImageId', type: 'text', admin: { position: 'sidebar', description: 'Existing artwork identifier retained during import. An uploaded featured image takes precedence.' } },
     {
       name: 'title',
       type: 'text',
@@ -31,6 +42,8 @@ export const Insights: CollectionConfig = {
       name: 'excerpt',
       type: 'textarea',
     },
+    { name: 'relatedInsights', type: 'relationship', relationTo: 'insights', hasMany: true },
+    { name: 'relatedPracticeAreas', type: 'relationship', relationTo: 'practice-areas', hasMany: true },
     {
       name: 'publishedDate',
       type: 'date',

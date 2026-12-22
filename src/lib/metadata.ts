@@ -8,7 +8,7 @@ interface GeneratePageMetadataParams {
   title: string
   description: string
   path: string
-  ogImage?: string
+  ogImage?: string | { src: string; alt?: string; width?: number; height?: number }
 }
 
 export function generatePageMetadata({
@@ -19,6 +19,9 @@ export function generatePageMetadata({
 }: GeneratePageMetadataParams): Metadata {
   const url = `${siteUrl}${path}`
   const finalOgImage = ogImage ?? IMAGES.ogDefault.cdn
+  const image = typeof finalOgImage === 'string' ? { url: finalOgImage }
+    : { url: finalOgImage.src, alt: finalOgImage.alt,
+      ...(finalOgImage.width && finalOgImage.height ? { width: finalOgImage.width, height: finalOgImage.height } : {}) }
 
   return {
     title,
@@ -33,13 +36,13 @@ export function generatePageMetadata({
       siteName: 'Vo Thien Hien - Vietnamese Lawyer for International Clients',
       locale: 'en_US',
       type: 'website',
-      images: [{ url: finalOgImage, width: 1200, height: 630 }],
+      images: [image],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [finalOgImage],
+      images: [image.url],
     },
   }
 }
@@ -59,37 +62,46 @@ export function generateBreadcrumbJsonLd(
   }
 }
 
+/** The firm as a LegalService: head office address, the Legal Consultation Center number,
+ * the English email and website, the official logo, and the branch as a department. */
+export function generateFirmJsonLd() {
+  const [headOffice, branch] = IDENTITY.offices
+  return {
+    '@type': 'LegalService',
+    name: IDENTITY.firm,
+    url: IDENTITY.firmUrl,
+    logo: `${siteUrl}${IDENTITY.firmLogoPath}`,
+    address: { '@type': 'PostalAddress', ...headOffice.address },
+    telephone: IDENTITY.callCenterSchema,
+    email: IDENTITY.email,
+    department: [
+      {
+        '@type': 'LegalService',
+        name: branch.name,
+        address: { '@type': 'PostalAddress', ...branch.address },
+        telephone: '+84 28 3505 9349',
+      },
+    ],
+  }
+}
+
 export function generatePersonJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': ['Person', 'Attorney'],
     name: 'Vo Thien Hien',
-    alternateName: 'Vo Thien Hien',
+    alternateName: IDENTITY.vietnameseName,
     jobTitle: 'Managing Partner',
-    worksFor: {
-      '@type': 'LegalService',
-      name: 'APOLO LAWYERS - Solicitors & Litigators',
-      url: 'https://www.apololawyers.com',
+    worksFor: generateFirmJsonLd(),
+    address: {
+      '@type': 'PostalAddress',
+      ...IDENTITY.offices[0].address,
     },
-    address: [
-      {
-        '@type': 'PostalAddress',
-        streetAddress: '108 Tran Dinh Xu Street, Cau Ong Lanh Ward',
-        addressLocality: 'Ho Chi Minh City',
-        addressCountry: 'VN',
-      },
-      {
-        '@type': 'PostalAddress',
-        streetAddress: '9th/F, Tower K&M Building, 33 Ung Van Khiem Street, Thanh My Tay Ward',
-        addressLocality: 'Ho Chi Minh City',
-        addressCountry: 'VN',
-      },
-    ],
-    telephone: IDENTITY.callCenterTel,
+    telephone: IDENTITY.callCenterSchema,
     email: IDENTITY.email,
     url: siteUrl,
     sameAs: [
-      'https://www.apololawyers.com',
+      IDENTITY.firmUrl,
       'https://vothienhien.com',
       'https://lawyersinvietnam.com',
     ],
@@ -103,14 +115,13 @@ export function generateLegalServiceJsonLd() {
     '@type': 'LegalService',
     name: 'Vo Thien Hien - Vietnamese Lawyer for International Clients',
     url: siteUrl,
-    telephone: IDENTITY.callCenterTel,
+    telephone: IDENTITY.callCenterSchema,
     email: IDENTITY.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '108 Tran Dinh Xu Street, Cau Ong Lanh Ward',
-      addressLocality: 'Ho Chi Minh City',
-      addressCountry: 'VN',
+      ...IDENTITY.offices[0].address,
     },
+    parentOrganization: generateFirmJsonLd(),
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],

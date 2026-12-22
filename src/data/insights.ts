@@ -29,7 +29,7 @@ export interface ArticleData {
   author?: string
 }
 
-export const DEFAULT_AUTHOR = 'Apolo Editorial Team'
+export const DEFAULT_AUTHOR = 'Jurion & Partners Editorial Team'
 
 // ============================================================================
 // 1. TOP 5 LEGAL RISKS FOR FOREIGN INVESTORS

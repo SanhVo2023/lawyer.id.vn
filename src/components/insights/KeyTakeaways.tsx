@@ -1,7 +1,7 @@
 import Icon from '@/components/ui/Icon'
 
 interface KeyTakeawaysProps {
-  items: string[]
+  items: React.ReactNode[]
   title?: string
 }
 

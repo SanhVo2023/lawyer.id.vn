@@ -4,65 +4,15 @@ import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
 import Breadcrumb from '@/components/layout/Breadcrumb'
 import ContactCTA from '@/components/ContactCTA'
+import LexicalInline from '@/components/insights/LexicalInline'
 import { generatePageMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata'
+import { getPublishedGuide } from '@/lib/guides-public'
+import { plainText, type LexicalNode } from '@/lib/insight-body'
 
-// Placeholder data — will come from CMS
-const guidesData: Record<string, {
-  title: string
-  description: string
-  content: string[]
-}> = {
-  'court-system': {
-    title: 'Understanding Vietnam\'s Court System',
-    description: 'How Vietnamese courts are organized and what to expect as a foreign litigant.',
-    content: [
-      'Since 1 July 2025, under Law No. 81/2025/QH15 on the Organization of People\'s Courts, Vietnam\'s court system is organized in a three-tier structure: Regional People\'s Courts (which replaced the former District People\'s Courts as the first-instance courts for most matters), Provincial People\'s Courts, and the Supreme People\'s Court. The former High People\'s Courts were abolished in the same reorganization.',
-      'For foreign litigants, most first-instance cases are heard at the Provincial People\'s Court level, which has jurisdiction over cases with foreign elements. Understanding this jurisdictional rule is important for planning your legal strategy.',
-    ],
-  },
-  'civil-procedure': {
-    title: 'How Civil Lawsuits Work in Vietnam',
-    description: 'Step-by-step overview of civil proceedings from filing to enforcement.',
-    content: [
-      'Civil litigation in Vietnam follows the Civil Procedure Code, which governs the process from filing a claim through trial and enforcement. The procedure differs from common law systems in several important ways.',
-    ],
-  },
-  'foreign-ownership': {
-    title: 'Foreign Ownership of Property in Vietnam',
-    description: 'What foreigners can and cannot own, and how to protect your investment.',
-    content: [
-      'Vietnam\'s land law operates on the principle that all land belongs to the state. Individuals and organizations hold "land use rights" rather than ownership. For foreigners, the rules are more restrictive but still allow meaningful property investment.',
-    ],
-  },
-  'dispute-resolution': {
-    title: 'Dispute Resolution in Vietnam: Your Options',
-    description: 'Comparing litigation, arbitration, and mediation for international disputes.',
-    content: [
-      'When disputes arise in Vietnam, foreign parties have several resolution options: negotiation, mediation, arbitration, and litigation. Each has distinct advantages and is suited to different types of disputes.',
-    ],
-  },
-  'contract-law': {
-    title: 'Vietnam Contract Law: Key Principles for Foreign Businesses',
-    description: 'Essential contract law principles that differ from common law jurisdictions.',
-    content: [
-      'Vietnam\'s Civil Code governs contract law and contains principles that may surprise businesses from common law jurisdictions. Understanding these differences before entering contracts with Vietnamese parties is essential.',
-    ],
-  },
-  'labor-law': {
-    title: 'Vietnam Labor Law: What Foreign Employers Must Know',
-    description: 'Employment regulations, termination rules, and compliance requirements.',
-    content: [
-      'Vietnam\'s Labor Code provides strong protections for employees. Foreign employers operating in Vietnam must comply with these regulations, which include restrictions on termination, mandatory benefits, and work permit requirements for foreign staff.',
-    ],
-  },
-  'family-law': {
-    title: 'Vietnam Family Law: Marriage, Divorce, and Child Custody',
-    description: 'Family law framework for marriages and divorces involving foreign nationals.',
-    content: [
-      'Vietnam\'s Law on Marriage and Family governs marriages, divorces, and child custody. When a foreign national is involved, these matters take on additional complexity, including questions of jurisdiction and applicable law.',
-    ],
-  },
-}
+// The guides were placeholder text in the July source; they now come from the
+// CMS (same seven guides), read on every request: published guides only, and an
+// unpublished or unknown guide returns a real 404.
+export const dynamic = 'force-dynamic'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -70,27 +20,51 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const guide = guidesData[slug]
-  if (!guide) return {}
+  const guide = await getPublishedGuide(slug)
+  if (!guide) notFound()
 
   return generatePageMetadata({
-    title: `${guide.title} — Vietnam Legal System Guide`,
-    description: guide.description,
+    title: guide.meta?.title || `${guide.title} — Vietnam Legal System Guide`,
+    description: guide.meta?.description || guide.excerpt || guide.title,
     path: `/vietnam-legal-system-guide/${slug}`,
   })
 }
 
-export function generateStaticParams() {
-  return Object.keys(guidesData).map((slug) => ({ slug }))
+const textClass = 'text-lg text-text-secondary leading-relaxed'
+
+function GuideBlock({ node }: { node: LexicalNode }) {
+  const children = node.children ?? []
+  if (node.type === 'heading') {
+    return <h2 className="text-2xl font-bold text-primary leading-tight pt-4"><LexicalInline nodes={children} /></h2>
+  }
+  if (node.type === 'list') {
+    const ordered = node.tag === 'ol' || node.listType === 'number'
+    const ListTag = ordered ? 'ol' : 'ul'
+    return (
+      <ListTag className={`${ordered ? 'list-decimal' : 'list-disc'} pl-6 space-y-2 ${textClass}`}>
+        {children.map((item, i) => <li key={i}><LexicalInline nodes={item.children ?? []} /></li>)}
+      </ListTag>
+    )
+  }
+  if (node.type === 'quote') {
+    return <blockquote className={`border-l-4 border-accent pl-6 italic ${textClass}`}><LexicalInline nodes={children} /></blockquote>
+  }
+  if (node.type === 'paragraph') {
+    return children.length ? <p className={textClass}><LexicalInline nodes={children} /></p> : null
+  }
+  const text = plainText(node).trim()
+  return text ? <p className={textClass}>{text}</p> : null
 }
 
 export default async function LegalGuideDetailPage({ params }: Props) {
   const { slug } = await params
-  const guide = guidesData[slug]
+  const guide = await getPublishedGuide(slug)
 
   if (!guide) {
     notFound()
   }
+
+  const nodes = (guide.content?.root?.children ?? []) as LexicalNode[]
 
   const jsonLd = [
     generateBreadcrumbJsonLd([
@@ -102,7 +76,7 @@ export default async function LegalGuideDetailPage({ params }: Props) {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: guide.title,
-      description: guide.description,
+      description: guide.excerpt ?? undefined,
       author: { '@type': 'Person', name: 'Vo Thien Hien' },
     },
   ]
@@ -123,18 +97,14 @@ export default async function LegalGuideDetailPage({ params }: Props) {
             <h1 className="text-3xl font-bold text-white md:text-4xl lg:text-5xl">
               {guide.title}
             </h1>
-            <p className="mt-4 text-lg text-white/60">{guide.description}</p>
+            {guide.excerpt && <p className="mt-4 text-lg text-white/60">{guide.excerpt}</p>}
           </div>
         </div>
       </section>
 
       <article className="py-10 sm:py-14 md:py-20">
         <div className="mx-auto max-w-3xl px-6 lg:px-8 space-y-6">
-          {guide.content.map((para, i) => (
-            <p key={i} className="text-lg text-text-secondary leading-relaxed">
-              {para}
-            </p>
-          ))}
+          {nodes.map((node, i) => <GuideBlock key={i} node={node} />)}
 
           <div className="border-t border-border pt-8 mt-12 flex items-center gap-4">
             <Link

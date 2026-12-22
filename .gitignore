@@ -39,9 +39,9 @@ netlify.env.txt
 next-env.d.ts
 
 # payload
-/src/payload-types.ts
+# Commit generated Payload types alongside reviewed schema changes.
 
-# PayloadCMS admin importMap — committed (with empty map) so Netlify builds work.
+# Commit the generated Payload admin import map for reproducible builds.
 # Locally, `payload` dev mode may regenerate this file. If you add custom admin
 # components, regenerate locally then commit the updated file.
 # /src/app/(payload)/admin/importMap.js
@@ -58,3 +58,12 @@ Thumbs.db
 # Playwright MCP audit artifacts
 /.playwright-mcp/
 /audit-*.png
+
+# Cloudflare generated files and private migration data
+.open-next/
+.wrangler/
+cloudflare-env.d.ts
+.dev.vars*
+.env*
+!.env.example
+.migration-private/

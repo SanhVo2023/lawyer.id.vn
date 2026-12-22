@@ -34,7 +34,7 @@ const credentials: Record<string, CredentialItem[]> = {
       title: 'Ho Chi Minh City Bar Association',
       institution: 'Member',
       description:
-        'Member of the Ho Chi Minh City Bar Association, the bar association for lawyers practising in HCMC.',
+        'Member of the Ho Chi Minh City Bar Association, the bar association for lawyers practising in Ho Chi Minh City.',
     },
     {
       title: 'Vietnam Lawyers Association',

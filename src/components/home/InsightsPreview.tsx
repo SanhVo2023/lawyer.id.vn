@@ -42,9 +42,17 @@ function formatDate(dateStr: string) {
   })
 }
 
-export default function InsightsPreview() {
+/**
+ * The three July cards, unchanged. `publishedSlugs` (read from the CMS by the
+ * home page) drops any card whose article is not published, so the home page
+ * never links to a draft; the section is left out when none remain.
+ */
+export default function InsightsPreview({ publishedSlugs }: { publishedSlugs: string[] }) {
+  const shown = insights.filter((item) => publishedSlugs.includes(item.href.replace('/insights/', '')))
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
+
+  if (shown.length === 0) return null
 
   return (
     <section className="relative bg-surface py-12 sm:py-16 md:py-24 lg:py-32 overflow-hidden">
@@ -60,7 +68,7 @@ export default function InsightsPreview() {
 
         <div ref={ref}>
         <MobileCarousel smGridCols="sm:grid-cols-2 md:grid-cols-3">
-          {insights.map((item, i) => (
+          {shown.map((item, i) => (
             <motion.div
               key={item.href}
               initial={{ opacity: 0, y: 40 }}

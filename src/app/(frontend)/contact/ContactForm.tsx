@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Button from '@/components/ui/Button'
+import { ContactVerification } from '@/components/ContactVerification'
 
 const matterTypes = [
   { label: 'Civil Dispute', value: 'civil' },
@@ -20,14 +21,21 @@ const countries = [
   'Malaysia', 'Indonesia', 'Philippines', 'Taiwan', 'New Zealand', 'Other',
 ]
 
-export default function ContactForm() {
+// Enquiries are checked with Cloudflare Turnstile, saved in the CMS and notified
+// to the firm's mailbox by /api/contact (settings: Contact Settings in /admin).
+export default function ContactForm({ intake }: { intake?: { enabled?: boolean; turnstileSiteKey?: string | null } }) {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const [error, setError] = useState('')
+  const [verified, setVerified] = useState(false)
+  const [verificationAttempt, setVerificationAttempt] = useState(0)
   // Bot-protection: timestamp when the form mounted. Submissions faster than a
   // human could plausibly type are rejected server-side.
   const [renderedAt] = useState(() => Date.now())
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (!verified || status === 'submitting') return
+    setError('')
     setStatus('submitting')
 
     const formData = new FormData(e.currentTarget)
@@ -41,6 +49,9 @@ export default function ContactForm() {
       // Bot-protection signals
       company: formData.get('company'), // honeypot — must be empty
       elapsedMs: Date.now() - renderedAt,
+      // Turnstile verification (one request identity, a fresh token per try)
+      requestId: formData.get('requestId'),
+      token: formData.get('token'),
     }
 
     try {
@@ -49,15 +60,25 @@ export default function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       })
-
-      if (res.ok) {
+      const body: unknown = await res.json().catch(() => null)
+      if (res.ok && body && typeof body === 'object' && 'success' in body && body.success === true) {
         setStatus('success')
-      } else {
-        setStatus('error')
+        return
       }
+      setError(
+        res.status === 429
+          ? 'Please wait one minute, complete verification and try again.'
+          : res.status === 409
+            ? 'Your earlier enquiry was saved with different details. Contact us directly to update it.'
+            : '',
+      )
+      setStatus('error')
     } catch {
       setStatus('error')
     }
+    // Each attempt needs a fresh verification; the typed details are kept.
+    setVerified(false)
+    setVerificationAttempt((value) => value + 1)
   }
 
   if (status === 'success') {
@@ -165,13 +186,24 @@ export default function ContactForm() {
         />
       </div>
 
+      {/* Verification (Cloudflare Turnstile) */}
+      <div className="text-text-secondary">
+        <ContactVerification
+          enabled={intake?.enabled}
+          siteKey={intake?.turnstileSiteKey}
+          locale="en"
+          resetKey={verificationAttempt}
+          onVerified={setVerified}
+        />
+      </div>
+
       {status === 'error' && (
         <p className="text-sm text-red-600">
-          Something went wrong. Please try again or contact us directly via WhatsApp.
+          {error || 'Something went wrong. Please try again or contact us directly via WhatsApp.'}
         </p>
       )}
 
-      <Button type="submit" variant="primary" size="lg" className="btn-shimmer" disabled={status === 'submitting'}>
+      <Button type="submit" variant="primary" size="lg" className="btn-shimmer" disabled={status === 'submitting' || !verified}>
         {status === 'submitting' ? 'Sending...' : 'Send Message'}
       </Button>
 

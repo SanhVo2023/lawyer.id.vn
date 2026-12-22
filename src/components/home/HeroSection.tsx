@@ -154,11 +154,14 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 1.0 }}
-            className="mt-10 flex flex-wrap gap-8"
+            className="mt-10 flex flex-wrap gap-6 sm:gap-8"
           >
+            {/* Only figures Mr Hiển supplied himself (Round 2 feedback: 20+
+                years; his bio: clients from 20+ countries). July's "500+ Cases
+                Handled" had no source and was removed under the owner's
+                no-invented-figures rule (23/12/2026 audit). */}
             {[
               { value: '20+', label: 'Years Experience' },
-              { value: '500+', label: 'Cases Handled' },
               { value: '20+', label: 'Countries Served' },
             ].map((stat, i) => (
               <motion.div

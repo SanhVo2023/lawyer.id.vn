@@ -5,7 +5,7 @@ import HubHero from '@/components/layout/HubHero'
 import Badge from '@/components/ui/Badge'
 import ContactCTA from '@/components/ContactCTA'
 import { generatePageMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata'
-import { articlesData } from '@/data/insights'
+import { insightCard, publishedInsights } from '@/lib/insights-public'
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Legal Insights',
@@ -14,27 +14,22 @@ export const metadata: Metadata = generatePageMetadata({
   path: '/insights',
 })
 
-const articles = Object.values(articlesData)
-  .map((a) => ({
-    slug: a.slug,
-    title: a.title,
-    category: a.category,
-    date: a.date,
-    excerpt: a.excerpt,
-    readTime: a.readTime,
-  }))
-  .sort((a, b) => (a.date < b.date ? 1 : -1))
+// Read from the CMS on every request: published articles only (drafts hidden),
+// newest first, grouped by the July categories.
+export const dynamic = 'force-dynamic'
 
 const categoryOrder = ['For Foreign Investors', 'For Expats', 'For Foreign Law Firms', 'Industry-Specific']
-const categories = Array.from(new Set(articles.map((a) => a.category))).sort(
-  (a, b) => categoryOrder.indexOf(a) - categoryOrder.indexOf(b)
-)
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
-export default function InsightsPage() {
+export default async function InsightsPage() {
+  const articles = (await publishedInsights()).map(insightCard)
+  const categories = Array.from(new Set(articles.map((a) => a.category))).sort(
+    (a, b) => categoryOrder.indexOf(a) - categoryOrder.indexOf(b)
+  )
+
   const jsonLd = [
     generateBreadcrumbJsonLd([
       { name: 'Home', url: '/' },

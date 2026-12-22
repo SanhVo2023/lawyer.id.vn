@@ -5,6 +5,7 @@ import { useRef } from 'react'
 import Image from 'next/image'
 import { IMAGES } from '@/lib/images'
 import Icon, { type IconName } from '@/components/ui/Icon'
+import { IDENTITY } from '@/data/identity'
 
 export default function OfficeFeature() {
   const ref = useRef<HTMLDivElement>(null)
@@ -46,7 +47,7 @@ export default function OfficeFeature() {
               <div className="flex items-center gap-3 mb-2">
                 <Icon name="scales" className="w-8 h-8 text-accent" />
                 <span className="text-xs uppercase tracking-[0.2em] text-accent font-[family-name:var(--font-inter)]">
-                  Apolo Lawyers
+                  {IDENTITY.firmShort}
                 </span>
               </div>
               <p className="text-sm leading-relaxed text-white/80">
@@ -101,20 +102,16 @@ export default function OfficeFeature() {
             </div>
 
             <div className="mt-10 grid sm:grid-cols-2 gap-4">
-              <div className="rounded-sm border border-border bg-white p-6">
-                <p className="text-sm font-medium text-primary mb-1">Head Office</p>
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  108 Tran Dinh Xu Street, Cau Ong Lanh Ward<br />
-                  Ho Chi Minh City, Vietnam
-                </p>
-              </div>
-              <div className="rounded-sm border border-border bg-white p-6">
-                <p className="text-sm font-medium text-primary mb-1">East Saigon Branch</p>
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  9th/F, Tower K&M Building, 33 Ung Van Khiem Street<br />
-                  Thanh My Tay Ward, Ho Chi Minh City, Vietnam
-                </p>
-              </div>
+              {/* Head office and branch per the 24/11/2026 standard. */}
+              {IDENTITY.offices.map((office) => (
+                <div key={office.label} className="rounded-sm border border-border bg-white p-6">
+                  <p className="text-sm font-medium text-primary mb-1">{office.label} — {office.name}</p>
+                  <p className="text-sm text-text-secondary leading-relaxed">
+                    {office.lines[0]}<br />
+                    {office.lines[1]}
+                  </p>
+                </div>
+              ))}
               <p className="sm:col-span-2 text-xs text-text-secondary font-[family-name:var(--font-inter)]">
                 Mon–Fri · 8:30 AM – 6:00 PM (GMT+7)
               </p>

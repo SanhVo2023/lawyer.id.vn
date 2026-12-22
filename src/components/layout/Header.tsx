@@ -38,24 +38,39 @@ export default function Header() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex items-center justify-between py-5">
             {/* Logo */}
-            <Link href="/" className="group flex items-center gap-3">
+            <Link href="/" className="group flex items-center gap-3 lg:gap-2.5 xl:gap-3">
+              {/* Official Jurion & Partners logo: file 06 (transparent; crop and
+                  scale only), the header logo for all sites under the 24/11/2026
+                  brand standard. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/asset/jurion/jurion-logo-transparent.webp"
+                alt="Jurion & Partners"
+                width={720}
+                height={184}
+                className="h-6 w-auto shrink-0 sm:h-7 lg:h-6 xl:h-7"
+              />
+              {/* The name stays visible at every width. Between 1024 and 1279px
+                  the logo, name, menu and call button share one row, so the
+                  logo, name, menu spacing and button are set slightly tighter
+                  there (lg:) and return to the July sizes from 1280px (xl:). */}
               <div className="flex flex-col">
-                <span className="font-[family-name:var(--font-heading)] text-lg font-normal tracking-[0.1em] text-white transition-colors duration-300 group-hover:text-accent sm:text-xl">
+                <span className="font-[family-name:var(--font-heading)] text-lg font-normal tracking-[0.1em] text-white transition-colors duration-300 group-hover:text-accent sm:text-xl lg:text-[17px] lg:tracking-[0.08em] xl:text-xl xl:tracking-[0.1em]">
                   VO THIEN HIEN
                 </span>
-                <span className="font-[family-name:var(--font-inter)] text-[10px] font-medium uppercase tracking-[0.3em] text-accent/70">
+                <span className="font-[family-name:var(--font-inter)] text-[10px] font-medium uppercase tracking-[0.3em] text-accent/70 lg:tracking-[0.22em] xl:tracking-[0.3em]">
                   Attorney at Law
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden items-center gap-8 lg:flex">
+            <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative font-[family-name:var(--font-inter)] text-xs font-medium uppercase tracking-[0.2em] transition-colors duration-300 ${
+                  className={`relative font-[family-name:var(--font-inter)] text-xs font-medium uppercase tracking-[0.12em] xl:tracking-[0.2em] transition-colors duration-300 ${
                     scrolled
                       ? 'text-white/80 hover:text-accent'
                       : 'text-white/80 hover:text-accent'
@@ -71,7 +86,7 @@ export default function Header() {
               {/* Schedule a Call CTA */}
               <Link
                 href="/contact"
-                className="hidden font-[family-name:var(--font-inter)] text-xs font-medium uppercase tracking-wider text-primary bg-accent px-5 py-2.5 transition-all duration-300 hover:bg-white hover:text-primary sm:inline-flex items-center btn-shimmer"
+                className="hidden font-[family-name:var(--font-inter)] text-xs font-medium uppercase tracking-wider lg:tracking-[0.04em] xl:tracking-wider text-primary bg-accent px-5 lg:px-4 xl:px-5 py-2.5 transition-all duration-300 hover:bg-white hover:text-primary sm:inline-flex items-center btn-shimmer"
               >
                 Schedule a Call
               </Link>

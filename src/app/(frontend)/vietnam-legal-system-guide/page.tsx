@@ -4,6 +4,7 @@ import JsonLd from '@/components/JsonLd'
 import HubHero from '@/components/layout/HubHero'
 import ContactCTA from '@/components/ContactCTA'
 import { generatePageMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata'
+import { publishedGuides } from '@/lib/guides-public'
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Vietnam Legal System Guide',
@@ -11,17 +12,12 @@ export const metadata: Metadata = generatePageMetadata({
   path: '/vietnam-legal-system-guide',
 })
 
-const guides = [
-  { slug: 'court-system', title: 'Understanding Vietnam\'s Court System', description: 'How Vietnamese courts are organized and what to expect as a foreign litigant.' },
-  { slug: 'civil-procedure', title: 'How Civil Lawsuits Work in Vietnam', description: 'Step-by-step overview of civil proceedings from filing to enforcement.' },
-  { slug: 'foreign-ownership', title: 'Foreign Ownership of Property in Vietnam', description: 'What foreigners can and cannot own, and how to protect your investment.' },
-  { slug: 'dispute-resolution', title: 'Dispute Resolution in Vietnam: Your Options', description: 'Comparing litigation, arbitration, and mediation for international disputes.' },
-  { slug: 'contract-law', title: 'Vietnam Contract Law: Key Principles for Foreign Businesses', description: 'Essential contract law principles that differ from common law jurisdictions.' },
-  { slug: 'labor-law', title: 'Vietnam Labor Law: What Foreign Employers Must Know', description: 'Employment regulations, termination rules, and compliance requirements.' },
-  { slug: 'family-law', title: 'Vietnam Family Law: Marriage, Divorce, and Child Custody', description: 'Family law framework for marriages and divorces involving foreign nationals.' },
-]
+// The seven July guides now come from the CMS: published guides only, in the
+// CMS order, read on every request.
+export const dynamic = 'force-dynamic'
 
-export default function LegalSystemGuidePage() {
+export default async function LegalSystemGuidePage() {
+  const guides = (await publishedGuides()).map((g) => ({ slug: g.slug, title: g.title, description: g.excerpt ?? '' }))
   const jsonLd = [
     generateBreadcrumbJsonLd([
       { name: 'Home', url: '/' },

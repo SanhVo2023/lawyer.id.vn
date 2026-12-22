@@ -4,11 +4,16 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import StatCounter from '@/components/ui/StatCounter'
 
+// 20+ years and 20+ countries are Mr Hiển's own figures (Round 2 feedback and
+// his bio). July's "500+ Cases Handled" and "100+ International Matters" had no
+// source and were replaced (23/12/2026 audit, owner's no-invented-figures rule)
+// by two facts the site itself shows: its eight practice areas and the two
+// offices of Jurion & Partners.
 const stats = [
   { value: 20, label: 'Years of Experience', suffix: '+' },
-  { value: 500, label: 'Cases Handled', suffix: '+' },
   { value: 20, label: 'Countries Served', suffix: '+' },
-  { value: 100, label: 'International Matters', suffix: '+' },
+  { value: 8, label: 'Practice Areas', suffix: '' },
+  { value: 2, label: 'Offices', suffix: '' },
 ]
 
 export default function TrustIndicators() {

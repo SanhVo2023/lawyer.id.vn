@@ -94,7 +94,7 @@ export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProp
                 href={`https://wa.me/${IDENTITY.callCenterWhatsApp}`}
                 className="text-sm text-accent font-[family-name:var(--font-inter)]"
               >
-                WhatsApp: {IDENTITY.callCenterDisplay}
+                WhatsApp: {IDENTITY.whatsappDisplay}
               </a>
               <p className="mt-1 text-xs text-white/40 font-[family-name:var(--font-inter)]">
                 Mon-Fri, 8:30 AM - 6:00 PM (GMT+7)

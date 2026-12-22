@@ -1,16 +1,16 @@
 import Image from 'next/image'
 import Breadcrumb from '@/components/layout/Breadcrumb'
 import Badge from '@/components/ui/Badge'
-import { IMAGES, type ImageId } from '@/lib/images'
-
 interface ArticleHeroProps {
   title: string
   category: string
   date: string
   readTime: string
-  heroImageId: ImageId
+  /** Resolved by src/lib/insights-public.ts (the July file for July articles). */
+  hero: { src: string; alt: string; unoptimized?: boolean }
   excerpt: string
-  author: string
+  /** Byline from the CMS; the "By … ·" part is left out when it is blank. */
+  author?: string | null
 }
 
 function formatDate(dateStr: string) {
@@ -26,22 +26,23 @@ export default function ArticleHero({
   category,
   date,
   readTime,
-  heroImageId,
+  hero,
   excerpt,
   author,
 }: ArticleHeroProps) {
-  const hero = IMAGES[heroImageId]
-
   return (
     <section className="relative pt-24 pb-12 sm:pt-28 sm:pb-16 md:pt-32 md:pb-20 bg-primary overflow-hidden">
       <div className="absolute inset-0">
         <Image
-          src={hero.cdn}
+          src={hero.src}
           alt={hero.alt}
           fill
           priority
+          unoptimized={hero.unoptimized}
           sizes="100vw"
-          className="object-cover"
+          // The per-article images keep their subject in the right third; on
+          // narrow screens the crop leans right so the subject stays in view.
+          className="object-cover object-[72%_50%] md:object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/50" />
         <div className="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent" />
@@ -59,7 +60,7 @@ export default function ArticleHero({
           <div className="flex items-center gap-3">
             <Badge variant="teal">{category}</Badge>
             <span className="text-xs text-accent uppercase tracking-[0.2em] font-[family-name:var(--font-inter)]">
-              {readTime} read
+              {readTime ? `${readTime} read` : null}
             </span>
           </div>
 
@@ -72,7 +73,7 @@ export default function ArticleHero({
           <p className="mt-6 text-lg text-white/80 leading-relaxed">{excerpt}</p>
 
           <p className="mt-8 text-sm text-white/50 font-[family-name:var(--font-inter)]">
-            By {author} · {formatDate(date)}
+            {author ? `By ${author} · ` : ''}{formatDate(date)}
           </p>
         </div>
       </div>

@@ -11,11 +11,19 @@
 
 export const IDENTITY = {
   name: 'Vo Thien Hien',
+  // Kept exactly as on the approved July 2026 site (port of 15/12/2026). The
+  // November version showed 'Võ Thiện Hiển' here; that is an open owner decision.
   vietnameseName: 'Vo Thien Hien',
   title: 'Managing Partner',
-  firm: 'APOLO LAWYERS - Solicitors & Litigators',
-  firmShort: 'Apolo Lawyers',
-  firmUrl: 'https://www.apololawyers.com',
+  // Brand standard 24/11/2026 (docs/jurion-brand-standard.md). The former name is
+  // used once only: the succession statement in the career ledger on /about.
+  firm: 'Jurion & Partners',
+  firmShort: 'Jurion & Partners',
+  firmFormerName: 'Apolo Lawyers',
+  firmUrl: 'https://jurionpartners.com',
+  firmWebsiteDisplay: 'jurionpartners.com',
+  // Official logo (file 06, transparent), site-hosted; used in JSON-LD `logo`.
+  firmLogoPath: '/asset/jurion/jurion-logo-transparent.png',
   managingPartnerSince: 2018,
 
   yearsExperience: 20,
@@ -34,42 +42,62 @@ export const IDENTITY = {
   languages: ['Vietnamese', 'English'],
 
   // Firm-routing email (footer firm-info block, both offices).
-  email: 'contact@apolo.com.vn',
+  email: 'contact@jurionpartners.com',
   // Direct partner email (contact-page Direct Contact card).
-  directEmail: 'hien.vo@apololawyers.com',
+  directEmail: 'hien.vo@jurionpartners.com',
 
-  // Primary CTA / WhatsApp / call-center number. Owner correction 2026-05-29:
-  // the call center is 0903419479 (reverts the Round 2 sheet's 913479179).
-  callCenterDisplay: '(+84) 903.419.479',
+  // Every call-to-action that invites a call uses the Legal Consultation Center
+  // (shared line, several staff). A Hotline appears only inside its own
+  // location's details. WhatsApp goes to (+84) 979 053 086 as in the standard.
+  callCenterLabel: 'Legal Consultation Center',
+  callCenterDisplay: '(+84) 903 419 479',
   callCenterTel: '+84903419479',
-  callCenterWhatsApp: '84903419479',
+  // JSON-LD telephone form of the Legal Consultation Center.
+  callCenterSchema: '+84 903 419 479',
+  callCenterWhatsApp: '84979053086',
+  whatsappDisplay: '(+84) 979 053 086',
+  zaloUrl: 'https://zalo.me/128393222682996881',
 
   officeHours: 'Mon–Fri · 8:30 AM – 6:00 PM (GMT+7)',
 
+  // Head office and branch, English column of the standard's tables, exactly.
+  // Each location keeps its own Tel numbers and its own Hotline.
   offices: [
     {
       label: 'Head Office',
+      name: 'Jurion & Partners',
       lines: [
-        '108 Tran Dinh Xu Street, Cau Ong Lanh Ward',
+        '108 Tran Dinh Xu, Cau Ong Lanh Ward',
         'Ho Chi Minh City, Vietnam',
       ],
-      phones: [
-        { label: 'Office', display: '(+8428) 66.701.709', tel: '+842866701709' },
-        { label: 'Direct', display: '(+84) 903.419.479', tel: '+84903419479' },
+      address: {
+        streetAddress: '108 Tran Dinh Xu, Cau Ong Lanh Ward',
+        addressLocality: 'Ho Chi Minh City',
+        addressCountry: 'VN',
+      },
+      tel: [
+        { display: '(+8428) 66 701 709', tel: '+842866701709' },
+        { display: '(+84) 908 043 086', tel: '+84908043086' },
       ],
+      hotline: { display: '(+84) 979 053 086', tel: '+84979053086' },
     },
     {
-      label: 'East Saigon Branch — Apolo Lawyers Lawfirm',
+      label: 'Branch Office',
+      name: 'Jurion & Partners Branch',
       lines: [
-        '9th/F, Tower K&M Building, 33 Ung Van Khiem Street',
+        '9th/F, Tower K&M Building, 33 Ung Van Khiem St.',
         'Thanh My Tay Ward, Ho Chi Minh City, Vietnam',
       ],
-      phones: [
-        // Canonical form per address.txt BRANCH_EN_PHONE_1 (dot separators,
-        // matching the head-office number's style).
-        { label: 'Office', display: '(+8428) 35.059.349', tel: '+842835059349' },
-        { label: 'Direct', display: '(+84) 903.419.479', tel: '+84903419479' },
+      address: {
+        streetAddress: '9th/F, Tower K&M Building, 33 Ung Van Khiem St., Thanh My Tay Ward',
+        addressLocality: 'Ho Chi Minh City',
+        addressCountry: 'VN',
+      },
+      tel: [
+        { display: '(+8428) 35 059 349', tel: '+842835059349' },
+        { display: '(+84) 908 097 068', tel: '+84908097068' },
       ],
+      hotline: { display: '(+84) 903 600 347', tel: '+84903600347' },
     },
   ],
 } as const

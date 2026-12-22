@@ -1,7 +1,12 @@
 import type { MetadataRoute } from 'next'
 import { practiceAreaSlugs } from '@/data/practice-areas'
 import { caseSlugs } from '@/data/experience'
-import { articleSlugs } from '@/data/insights'
+import { publishedInsights } from '@/lib/insights-public'
+import { publishedGuides } from '@/lib/guides-public'
+
+// Built per request from the CMS (Cloudflare D1), so it lists exactly the
+// published articles and guides; drafts never appear.
+export const dynamic = 'force-dynamic'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://lawyer.id.vn'
 
@@ -19,20 +24,9 @@ const staticPages = [
   { path: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly' as const },
 ]
 
-// Vietnam Legal System Guide slugs — kept in sync with the Record in
-// `src/app/vietnam-legal-system-guide/[slug]/page.tsx`. Update both together.
-const legalGuideSlugs = [
-  'court-system',
-  'civil-procedure',
-  'foreign-ownership',
-  'dispute-resolution',
-  'contract-law',
-  'labor-law',
-  'family-law',
-]
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
+  const [insights, guides] = await Promise.all([publishedInsights(), publishedGuides()])
 
   const staticEntries: MetadataRoute.Sitemap = staticPages.map((page) => ({
     url: `${siteUrl}${page.path}`,
@@ -55,16 +49,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
 
-  const insightEntries: MetadataRoute.Sitemap = articleSlugs.map((slug) => ({
-    url: `${siteUrl}/insights/${slug}`,
-    lastModified: now,
+  const insightEntries: MetadataRoute.Sitemap = insights.map((doc) => ({
+    url: `${siteUrl}/insights/${encodeURIComponent(doc.slug)}`,
+    lastModified: new Date(doc.updatedAt),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }))
 
-  const legalGuideEntries: MetadataRoute.Sitemap = legalGuideSlugs.map((slug) => ({
-    url: `${siteUrl}/vietnam-legal-system-guide/${slug}`,
-    lastModified: now,
+  const legalGuideEntries: MetadataRoute.Sitemap = guides.map((doc) => ({
+    url: `${siteUrl}/vietnam-legal-system-guide/${encodeURIComponent(doc.slug)}`,
+    lastModified: new Date(doc.updatedAt),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }))

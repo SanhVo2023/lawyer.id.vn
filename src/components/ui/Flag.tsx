@@ -1,5 +1,5 @@
 /**
- * Flag component — renders an actual country flag SVG (via flagcdn.com).
+ * Flag component — renders a packaged SVG served by this Worker.
  *
  * Why: emoji flags rely on the OS having a flag-emoji font. Windows, by default,
  * does not — so 🇺🇸 renders as the regional-indicator letters "US". This component
@@ -16,15 +16,14 @@ interface FlagProps {
   alt?: string
   className?: string
   /**
-   * Approximate width of the flag in CSS px. The image is served at this size
-   * (or the next size up that flagcdn.com offers). Default 40.
+   * Width of the scalable flag in CSS pixels. Default 40.
    */
   size?: number
   /** Style override for advanced cases (positioning, opacity, etc.). */
   style?: React.CSSProperties
 }
 
-const FLAGCDN_SIZES = [20, 40, 80, 160, 320, 640, 1280, 2560]
+const PACKAGED_FLAGS = new Set(["au", "ca", "ch", "cn", "de", "es", "fr", "gb", "in", "it", "jp", "kr", "my", "nl", "nz", "se", "sg", "th", "tw", "us", "vn"])
 
 function emojiToCountryCode(emoji: string): string | null {
   // Each regional indicator is U+1F1E6 (= 'A') through U+1F1FF (= 'Z').
@@ -48,12 +47,9 @@ export default function Flag({
   style,
 }: FlagProps) {
   const resolvedCode = code?.toLowerCase() ?? (emoji ? emojiToCountryCode(emoji) : null)
-  if (!resolvedCode) return null
+  if (!resolvedCode || !PACKAGED_FLAGS.has(resolvedCode)) return null
 
-  // Pick the smallest flagcdn raster size at or above the requested px (×2 for retina).
-  const target = size * 2
-  const cdnSize = FLAGCDN_SIZES.find((s) => s >= target) ?? FLAGCDN_SIZES[FLAGCDN_SIZES.length - 1]
-  const src = `https://flagcdn.com/w${cdnSize}/${resolvedCode}.webp`
+  const src = `/images/flags/${resolvedCode}.svg`
 
   return (
     <img

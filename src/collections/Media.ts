@@ -32,7 +32,9 @@ export const Media: CollectionConfig = {
         position: 'centre',
       },
     ],
-    adminThumbnail: 'thumbnail',
+    // Keep imported variant fields; new uploads retain originals for Images.
+    crop: false,
+    focalPoint: false,
     mimeTypes: ['image/*'],
   },
   fields: [

@@ -124,11 +124,13 @@ export default function InternationalReach() {
           transition={{ duration: 0.7, delay: 1.0 }}
           className="mt-16 flex flex-wrap items-center justify-center gap-8 md:gap-16 pt-8 border-t border-white/10"
         >
+          {/* July's "60% International Clients", "8 Languages Worked With" and
+              "100+ Cross-Border Matters" had no source (Mr Hiển's own facts list
+              gives English and Vietnamese) and were removed in the 23/12/2026
+              audit under the owner's no-invented-figures rule. A "24h Response
+              Time" tile was considered and dropped: no new promises. */}
           {[
-            { value: '60%', label: 'International Clients' },
-            { value: '8', label: 'Languages Worked With' },
-            { value: '24h', label: 'Response Time' },
-            { value: '100+', label: 'Cross-Border Matters' },
+            { value: 'EN · VI', label: 'Working Languages' },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <div className="font-[family-name:var(--font-inter)] text-2xl md:text-3xl font-bold text-accent">

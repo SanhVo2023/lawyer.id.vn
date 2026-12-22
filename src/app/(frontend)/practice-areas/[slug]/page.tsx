@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
 import ContactCTA from '@/components/ContactCTA'
 import { generatePageMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata'
-import { practiceAreasData, practiceAreaSlugs } from '@/data/practice-areas'
-import { articlesIndex } from '@/data/insights-index'
+import { practiceAreasData } from '@/data/practice-areas'
+import { publishedInsightCards } from '@/lib/insights-public'
 
 import PracticeHero from '@/components/practice-area/PracticeHero'
 import ProblemStatement from '@/components/practice-area/ProblemStatement'
@@ -30,18 +30,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
-export function generateStaticParams() {
-  return practiceAreaSlugs.map((slug) => ({ slug }))
-}
+// Rendered per request so the related-article cards list published CMS
+// articles only (a draft article is never linked).
+export const dynamic = 'force-dynamic'
 
 export default async function PracticeAreaDetailPage({ params }: Props) {
   const { slug } = await params
   const data = practiceAreasData[slug]
   if (!data) notFound()
 
-  const relatedInsights = data.relatedInsightSlugs
-    .map((s) => articlesIndex[s])
-    .filter((x): x is NonNullable<typeof x> => Boolean(x))
+  const relatedInsights = await publishedInsightCards(data.relatedInsightSlugs)
 
   const jsonLd = [
     generateBreadcrumbJsonLd([

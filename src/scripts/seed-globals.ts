@@ -27,15 +27,16 @@ async function main() {
   const year = new Date().getFullYear()
   const data = {
     description:
-      "Managing Partner at Apolo Lawyers. Helping foreign clients, expats, and international businesses navigate Vietnam's legal system with confidence.",
+      "Managing Partner at Jurion & Partners. Helping foreign clients, expatriates, and international businesses navigate Vietnam's legal system with clarity and confidence.",
     ecosystemLinks: [
-      { label: 'Apolo Lawyers', url: 'https://www.apololawyers.com', description: 'Our firm' },
+      { label: IDENTITY.firmShort, url: IDENTITY.firmUrl, description: 'Our firm' },
       { label: 'Lawyers in Vietnam', url: 'https://lawyersinvietnam.com', description: 'Find lawyers' },
       { label: 'Vo Thien Hien (Vietnamese)', url: 'https://vothienhien.com', description: 'Profile in Vietnamese' },
     ],
-    address1: `${IDENTITY.offices[0].label}: ${IDENTITY.offices[0].lines.join(', ')}`,
-    address2: `${IDENTITY.offices[1].label}: ${IDENTITY.offices[1].lines.join(', ')}`,
-    copyright: `© ${year} Vo Thien Hien (Vo Thien Hien) — Apolo Lawyers. All rights reserved.`,
+    address1: `${IDENTITY.offices[0].label}: ${IDENTITY.offices[0].name}, ${IDENTITY.offices[0].lines.join(', ')}`,
+    // Branch restored by the brand standard of 24/11/2026.
+    address2: `${IDENTITY.offices[1].label}: ${IDENTITY.offices[1].name}, ${IDENTITY.offices[1].lines.join(', ')}`,
+    copyright: `© ${year} Vo Thien Hien — ${IDENTITY.firmShort}. All rights reserved.`,
   }
 
   const updated = await payload.updateGlobal({ slug: 'footer', data: data as never })
