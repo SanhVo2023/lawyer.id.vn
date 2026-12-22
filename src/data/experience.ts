@@ -283,7 +283,7 @@ const employmentJapanese: CaseStudy = {
     },
     {
       code: 'Labour Code 2019 — Articles 188-193',
-      description: 'Mandatory conciliation procedure at the District People\'s Committee for labour disputes.',
+      description: 'Mandatory conciliation procedure through a labour conciliator for labour disputes.',
     },
     {
       code: 'Trade Union Law 2012 — Articles 6, 10',

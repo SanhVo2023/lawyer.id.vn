@@ -13,7 +13,7 @@ interface ContactCTAProps {
 
 export default function ContactCTA({
   title = 'Ready to Discuss Your Matter?',
-  subtitle = 'Get in touch for a confidential consultation. We respond within 24 hours.',
+  subtitle = 'Get in touch for a confidential consultation about your matter.',
 }: ContactCTAProps) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })

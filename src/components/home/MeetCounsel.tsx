@@ -7,7 +7,7 @@ import { useRef } from 'react'
 import CredentialsBlock from '@/components/identity/CredentialsBlock'
 import CredentialIcon from '@/components/ui/CredentialIcon'
 import JurisdictionsRow from '@/components/identity/JurisdictionsRow'
-import { IDENTITY } from '@/data/identity'
+import { IDENTITY, HAS_SECOND_NAME } from '@/data/identity'
 import { IMAGES } from '@/lib/images'
 
 export default function MeetCounsel() {
@@ -70,9 +70,12 @@ export default function MeetCounsel() {
             <h2 className="mt-6 text-3xl font-bold text-primary md:text-4xl lg:text-5xl leading-tight">
               {IDENTITY.name}
             </h2>
-            <p className="mt-2 text-xl text-accent/80 italic font-[family-name:var(--font-heading)]">
-              {IDENTITY.vietnameseName}
-            </p>
+            {/* Shown only when it differs from the name above (open owner decision B). */}
+            {HAS_SECOND_NAME && (
+              <p className="mt-2 text-xl text-accent/80 italic font-[family-name:var(--font-heading)]">
+                {IDENTITY.vietnameseName}
+              </p>
+            )}
             <p className="mt-1 text-sm text-text-secondary uppercase tracking-wider font-[family-name:var(--font-inter)]">
               {IDENTITY.title}, {IDENTITY.firm}
             </p>
@@ -81,7 +84,7 @@ export default function MeetCounsel() {
 
             <div className="mt-6 space-y-4 text-base text-text-secondary leading-relaxed">
               <p>
-                Vo Thien Hien ({IDENTITY.vietnameseName}) is a Vietnamese licensed lawyer with over{' '}
+                Vo Thien Hien is a Vietnamese licensed lawyer with over{' '}
                 {IDENTITY.yearsExperience} years of legal practice experience in Vietnam. He has led{' '}
                 {IDENTITY.firmShort} as Managing Partner since {IDENTITY.managingPartnerSince},
                 advising and representing foreign clients, international businesses and expatriates

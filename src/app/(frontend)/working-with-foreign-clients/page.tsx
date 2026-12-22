@@ -19,34 +19,34 @@ const steps = [
   {
     number: '01',
     title: 'Initial Contact',
-    description: 'Reach out via WhatsApp, email, or the contact form. Briefly describe your matter and we\'ll respond within 24 hours.',
+    description: 'Reach out via WhatsApp, email, or the contact form. Briefly describe your matter and we will contact you to arrange an initial conversation.',
   },
   {
     number: '02',
-    title: 'Free Assessment',
-    description: 'We\'ll review your situation and provide an initial assessment of your legal options, likely outcomes, and estimated costs.',
+    title: 'Initial Assessment',
+    description: 'We\'ll review your situation and provide an initial assessment of your legal options, the main risks, and estimated costs.',
   },
   {
     number: '03',
     title: 'Engagement',
-    description: 'If you decide to proceed, we\'ll send a clear engagement letter outlining scope, fees, and timelines. No surprises.',
+    description: 'If you decide to proceed, we\'ll send a clear engagement letter outlining scope, fees, and timelines.',
   },
   {
     number: '04',
     title: 'Case Management',
-    description: 'Regular updates in English via your preferred channel. You\'ll always know where your case stands and what comes next.',
+    description: 'Regular updates in English via your preferred channel, so you know where your matter stands and what comes next.',
   },
   {
     number: '05',
     title: 'Resolution',
-    description: 'We pursue the best possible outcome through negotiation, mediation, arbitration, or litigation as appropriate.',
+    description: 'We work towards a resolution of your matter through negotiation, mediation, arbitration, or litigation as appropriate.',
   },
 ]
 
 const faqItems = [
   { question: 'How much does it cost to hire a lawyer in Vietnam?', answer: 'Legal fees in Vietnam are significantly lower than in Western countries. Depending on the matter, we may charge hourly rates, flat fees, or a combination. We always provide a clear fee estimate before beginning work.' },
   { question: 'Do I need to be in Vietnam to hire a lawyer?', answer: 'No. Many matters can be handled entirely remotely. We communicate via video calls, WhatsApp, and email across time zones. Some court appearances may require your presence, but we\'ll coordinate this in advance.' },
-  { question: 'What languages do you work in?', answer: 'All client communication is in English. Legal documents in Vietnamese are translated for your review. Court proceedings are in Vietnamese, with real-time translation provided when you attend.' },
+  { question: 'What languages do you work in?', answer: 'Vietnamese and English. Client communication is supported by an English speaking legal team. Legal documents in Vietnamese are translated for your review. Court proceedings are conducted in Vietnamese, and interpretation can be arranged when you attend.' },
   { question: 'How long do legal matters take in Vietnam?', answer: 'Timelines vary widely. Simple matters may resolve in weeks. Civil litigation typically takes 6-18 months at first instance. We provide realistic timeline estimates for each specific matter.' },
   { question: 'Can you recommend other professionals (accountants, translators)?', answer: 'Yes. We maintain a network of trusted English-speaking professionals including accountants, notaries, translators, and business consultants who regularly work with foreign clients.' },
 ]
@@ -97,7 +97,7 @@ export default function WorkingWithForeignClientsPage() {
             </h1>
             <p className="mt-4 text-lg text-white/70">
               Everything you need to know about hiring and working with a lawyer in Vietnam
-              as a foreign client. No surprises.
+              as a foreign client.
             </p>
           </div>
         </div>
@@ -131,13 +131,14 @@ export default function WorkingWithForeignClientsPage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <SectionHeading
             label="Commitments"
-            title="Our Promises to International Clients"
+            title="How We Work with International Clients"
           />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {[
-              { title: '24-Hour Response', description: 'We respond to all inquiries within 24 hours, regardless of your time zone.' },
-              { title: 'Transparent Fees', description: 'Clear fee estimates upfront. No hidden charges. Regular billing updates.' },
-              { title: 'English Communication', description: 'All communication in fluent English. Legal documents translated as needed.' },
+              // Cards 1 and 3: Mr Hiển's own wording (review 17/5/2026, sheet 3 item 8).
+              { title: 'Across Time Zones', description: 'For cross border matters, communication can be arranged by email, video call and messaging applications to accommodate different time zones where appropriate.' },
+              { title: 'Transparent Fees', description: 'A clear fee estimate before work begins, and regular billing updates.' },
+              { title: 'No Language Barrier', description: 'Client communication is supported by an English speaking legal team. Legal documents are translated as needed.' },
             ].map((item) => (
               <div key={item.title} className="rounded-sm border border-accent/20 bg-accent/5 p-8 text-center">
                 <h3 className="text-lg font-semibold text-primary">{item.title}</h3>

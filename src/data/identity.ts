@@ -102,5 +102,10 @@ export const IDENTITY = {
   ],
 } as const
 
+// True only when the second name differs from `name` (open owner decision B).
+// July showed "Vo Thien Hien / Vo Thien Hien"; the second line and the JSON-LD
+// alternateName appear again as soon as `vietnameseName` gets a different value.
+export const HAS_SECOND_NAME = (IDENTITY.vietnameseName as string) !== (IDENTITY.name as string)
+
 export type IdentityCredential = (typeof IDENTITY)['credentials'][number]
 export type IdentityOffice = (typeof IDENTITY)['offices'][number]

@@ -89,8 +89,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-6 text-sm leading-relaxed text-white/60">
-              Managing Partner at Jurion &amp; Partners. Helping foreign clients, expats, and international
-              businesses navigate Vietnam&apos;s legal system with confidence.
+              Managing Partner at Jurion &amp; Partners. Helping foreign clients, expatriates, and
+              international businesses navigate Vietnam&apos;s legal system with clarity and confidence.
             </p>
             {/* WhatsApp */}
             <a

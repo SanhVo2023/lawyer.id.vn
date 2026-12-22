@@ -236,7 +236,7 @@ const civilLitigation: PracticeAreaData = {
       step: 1,
       title: 'Initial assessment',
       description:
-        'Within 24 hours of contact, an initial conversation. Within two to three weeks, a written case assessment: strengths, weaknesses, costs, timeline, recommended strategy.',
+        'An initial conversation after first contact, followed by a written case assessment: strengths, weaknesses, costs, timeline, recommended strategy.',
       duration: '1-3 weeks',
     },
     {
@@ -463,7 +463,7 @@ const landAndProperty: PracticeAreaData = {
         {
           title: 'Land use rights disputes',
           description:
-            'Representing foreign clients in disputes over the validity, scope, or transfer of land use rights — at the District People\'s Committee for administrative challenges, and at the People\'s Court for civil claims.',
+            'Representing foreign clients in disputes over the validity, scope, or transfer of land use rights — before the competent People\'s Committee for administrative challenges, and at the People\'s Court for civil claims.',
         },
         {
           title: 'Developer and project disputes',
@@ -580,7 +580,7 @@ const familyLawAndDivorce: PracticeAreaData = {
   introTagline: 'Practice Area · Family Law',
   heroImageId: 'practiceFamilyDivorce',
   metaDescription:
-    'International family lawyer in Vietnam representing foreign clients in divorce, child custody, prenuptial agreements, and cross-border inheritance — in fluent English with full discretion.',
+    'International family lawyer in Vietnam representing foreign clients in divorce, child custody, prenuptial agreements, and cross-border inheritance — supported by an English speaking legal team, with discretion.',
 
   introduction: [
     'Family law matters touching foreign nationals are among the most procedurally complex and emotionally weighted cases in Vietnamese practice. A divorce between a Vietnamese spouse and a foreign national raises questions of jurisdiction, applicable law, recognition of foreign marriages, division of property held in multiple countries, and — most consequentially — the welfare of children who may have ties to two or more legal systems.',
@@ -1137,7 +1137,7 @@ const laborAndEmployment: PracticeAreaData = {
   whyItMatters: [
     'The 2019 Labour Code (effective 2021) made several pro-employee adjustments and tightened termination grounds. Where many foreign employers come from at-will or near-at-will systems, Vietnamese law requires specific statutory grounds for termination, written notice in prescribed form, and (in many cases) consultation with the company\'s trade union or worker representative. Failure to follow procedure — even where the substantive ground is sound — typically results in the termination being declared unlawful, with reinstatement plus back pay as the employee\'s preferred remedy.',
     'Equally, foreign employees working in Vietnam need a valid work permit (with limited statutory exceptions). The work permit is tied to a specific employer and position, and changes require formal amendments. Disputes over work permits — whether at issuance, renewal, or termination — can have immigration consequences that extend well beyond the immediate employer relationship. I work closely with our network of immigration specialists where a labour matter has work-permit implications.',
-    'Most labour disputes in Vietnam follow a tiered procedure: internal negotiation, then conciliation through the labour conciliator at the District People\'s Committee, then either arbitration through the Labour Arbitration Council or litigation at the People\'s Court. The right forum depends on the type of dispute. Knowing which fork to take, and when, often determines outcome more than the substance of the underlying grievance.',
+    'Most labour disputes in Vietnam follow a tiered procedure: internal negotiation, then conciliation through a labour conciliator, then either arbitration through the Labour Arbitration Council or litigation at the People\'s Court. The right forum depends on the type of dispute. Knowing which fork to take, and when, often determines outcome more than the substance of the underlying grievance.',
   ],
 
   keyLegalFramework: [
@@ -1286,7 +1286,7 @@ const laborAndEmployment: PracticeAreaData = {
       step: 1,
       title: 'Initial review',
       description:
-        'Confidential review of the employment situation, the contract, and the relevant Labour Code provisions. Written assessment within 5 business days.',
+        'Confidential review of the employment situation, the contract, and the relevant Labour Code provisions, followed by a written assessment.',
       duration: '1 week',
     },
     {
@@ -1300,7 +1300,7 @@ const laborAndEmployment: PracticeAreaData = {
       step: 3,
       title: 'Conciliation or filing',
       description:
-        'Mandatory conciliation at the District People\'s Committee, followed by Labour Arbitration Council or court filing as appropriate. Most matters resolve in conciliation if well-prepared.',
+        'Mandatory conciliation through a labour conciliator, followed by Labour Arbitration Council or court filing as appropriate. Many matters resolve in conciliation when well prepared.',
       duration: '1-6 months',
     },
     {
@@ -1350,7 +1350,7 @@ const laborAndEmployment: PracticeAreaData = {
     {
       question: 'How long do labour disputes take in Vietnam?',
       answer:
-        "Mandatory conciliation at the District People's Committee typically takes 1-3 months. If conciliation fails, the matter proceeds to either the Labour Arbitration Council (typically 6-12 months) or the People's Court (typically 6-18 months at first instance). Many matters settle in conciliation, particularly when the employer's procedural compliance is robust and the negotiation is well-prepared.",
+        "Mandatory conciliation through a labour conciliator typically takes 1-3 months. If conciliation fails, the matter proceeds to either the Labour Arbitration Council (typically 6-12 months) or the People's Court (typically 6-18 months at first instance). Many matters settle in conciliation, particularly when the employer's procedural compliance is robust and the negotiation is well-prepared.",
     },
     {
       question: 'Can I sue my Vietnamese employer for wrongful termination as a foreign employee?',
@@ -1520,7 +1520,7 @@ const criminalDefense: PracticeAreaData = {
         {
           title: 'Appellate representation',
           description:
-            'Appeals to the Provincial People\'s Court or High People\'s Court following conviction, focused on legal error, procedural defect, or sentence severity.',
+            'Appeals following conviction — to the Provincial People\'s Court, or to the appellate divisions of the Supreme People\'s Court where the Provincial People\'s Court heard the case at first instance — focused on legal error, procedural defect, or sentence severity.',
         },
         {
           title: 'Cassation and post-conviction',
@@ -2014,7 +2014,7 @@ const fdiInvestmentImmigration: PracticeAreaData = {
         {
           title: 'IRC and ERC issuance',
           description:
-            'Preparation and filing of the Investment Registration Certificate (Department of Planning and Investment) and Enterprise Registration Certificate to establish the Vietnamese vehicle.',
+            'Preparation and filing of the Investment Registration Certificate (provincial Department of Finance) and Enterprise Registration Certificate to establish the Vietnamese vehicle.',
         },
         {
           title: 'Foreign-exchange-control planning',
@@ -2039,7 +2039,7 @@ const fdiInvestmentImmigration: PracticeAreaData = {
         {
           title: 'M&A approval and competition filings',
           description:
-            'Filings with the Department of Planning and Investment for change of investor; pre-merger notifications to the Vietnam Competition Authority for size-threshold deals.',
+            'Filings with the provincial Department of Finance for change of investor; pre-merger notifications to the Vietnam Competition Authority for size-threshold deals.',
         },
         {
           title: 'Joint-venture structuring',

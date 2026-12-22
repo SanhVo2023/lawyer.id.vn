@@ -22,7 +22,7 @@ export default function ProcessTimeline({
   steps,
   label = 'How We Work',
   title = 'A Clear Process from Day One',
-  subtitle = 'No surprises, no hidden steps. Here\'s exactly what happens after you reach out.',
+  subtitle = 'Here is how a matter usually proceeds after you reach out.',
 }: ProcessTimelineProps) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })

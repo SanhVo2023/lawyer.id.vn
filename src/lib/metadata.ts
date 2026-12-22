@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { IMAGES } from '@/lib/images'
-import { IDENTITY } from '@/data/identity'
+import { IDENTITY, HAS_SECOND_NAME } from '@/data/identity'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://lawyer.id.vn'
 
@@ -90,7 +90,8 @@ export function generatePersonJsonLd() {
     '@context': 'https://schema.org',
     '@type': ['Person', 'Attorney'],
     name: 'Vo Thien Hien',
-    alternateName: IDENTITY.vietnameseName,
+    // Only when it differs from `name` (July emitted the same name twice).
+    ...(HAS_SECOND_NAME ? { alternateName: IDENTITY.vietnameseName } : {}),
     jobTitle: 'Managing Partner',
     worksFor: generateFirmJsonLd(),
     address: {

@@ -89,7 +89,7 @@ export default function ContactForm({ intake }: { intake?: { enabled?: boolean; 
         </svg>
         <h3 className="text-xl font-semibold text-primary mb-2">Message Sent</h3>
         <p className="text-text-secondary">
-          Thank you for reaching out. We will respond within 24 hours.
+          Thank you for reaching out. We will be in touch with you.
         </p>
       </div>
     )

@@ -10,7 +10,7 @@ import { connection } from 'next/server'
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Contact',
-  description: 'Get in touch with Vo Thien Hien for a confidential consultation. WhatsApp, email, or contact form. We respond within 24 hours. Two offices in Ho Chi Minh City.',
+  description: 'Get in touch with Vo Thien Hien for a confidential consultation. WhatsApp, email, or contact form. Two offices in Ho Chi Minh City.',
   path: '/contact',
 })
 
@@ -38,7 +38,7 @@ export default async function ContactPage() {
         imageId="heroInternationalClients"
         eyebrow="Get in Touch"
         title="Contact"
-        subtitle="Ready to discuss your legal matter? Reach out through any channel below. We respond within 24 hours."
+        subtitle="Ready to discuss your legal matter? Reach out through any channel below."
         breadcrumb={[{ label: 'Contact' }]}
       />
 

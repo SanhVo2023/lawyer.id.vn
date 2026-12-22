@@ -28,7 +28,7 @@ const helpItems: { icon: IconName; title: string; description: string }[] = [
     icon: 'contract',
     title: 'Across Time Zones',
     description:
-      'For cross border matters, communication can be arranged by email, video call and messaging applications to accommodate different time zones — wherever you are.',
+      'For cross border matters, communication can be arranged by email, video call and messaging applications to accommodate different time zones where appropriate.',
   },
 ]
 

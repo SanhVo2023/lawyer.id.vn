@@ -18,14 +18,14 @@ const faqSections = [
     items: [
       { question: 'How do I know if I need a lawyer in Vietnam?', answer: 'If you are involved in any legal matter in Vietnam — a dispute, transaction, or regulatory matter — having local legal representation is strongly recommended. Vietnam\'s legal system is based on civil law and operates very differently from common law systems.' },
       { question: 'Can a foreign lawyer represent me in Vietnamese courts?', answer: 'No. Only lawyers licensed by the Vietnam Bar Federation can represent clients in Vietnamese courts. Foreign lawyers can advise on foreign law aspects but cannot appear in Vietnamese court proceedings.' },
-      { question: 'How do I verify a Vietnamese lawyer\'s credentials?', answer: 'Licensed lawyers in Vietnam hold a Practicing Certificate issued by the provincial Bar Association. You can verify credentials through the Vietnam Bar Federation or ask the lawyer directly for their certificate number.' },
+      { question: 'How do I verify a Vietnamese lawyer\'s credentials?', answer: 'Licensed lawyers in Vietnam hold a Lawyer Practising Certificate issued by the Ministry of Justice and are members of a provincial Bar Association. You can verify credentials through the Vietnam Bar Federation or ask the lawyer directly for their certificate number.' },
     ],
   },
   {
     title: 'Property & Investment',
     items: [
       { question: 'Can foreigners own land in Vietnam?', answer: 'Foreigners cannot own land in Vietnam. However, foreign individuals can own apartments for up to 50 years (renewable), and foreign-invested enterprises can hold land use rights for the duration of their investment certificate.' },
-      { question: 'What is the process for setting up a foreign-owned company in Vietnam?', answer: 'The process involves obtaining an Investment Registration Certificate (IRC) and Enterprise Registration Certificate (ERC) from the local Department of Planning and Investment. Processing typically takes 15-30 working days. Additional licenses may be required depending on your business sector.' },
+      { question: 'What is the process for setting up a foreign-owned company in Vietnam?', answer: 'The process involves obtaining an Investment Registration Certificate (IRC) and Enterprise Registration Certificate (ERC) from the provincial Department of Finance (which took over the former Department of Planning and Investment in 2025). Processing typically takes 15-30 working days. Additional licenses may be required depending on your business sector.' },
     ],
   },
   {

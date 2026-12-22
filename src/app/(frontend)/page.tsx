@@ -24,7 +24,7 @@ const SHOW_CLIENT_QUOTES = false
 export const metadata: Metadata = generatePageMetadata({
   title: 'Vo Thien Hien — Vietnamese Lawyer for International Clients | Jurion & Partners',
   description:
-    'Vo Thien Hien (Vo Thien Hien), Managing Partner of Jurion & Partners since 2018. Vietnamese lawyer with over 20 years of practice representing foreign clients in civil litigation, corporate law, family law, criminal defence, and arbitration. Clients from 20+ countries.',
+    'Vo Thien Hien, Managing Partner of Jurion & Partners since 2018. Vietnamese lawyer with over 20 years of practice representing foreign clients in civil litigation, corporate law, family law, criminal defence, and arbitration. Clients from 20+ countries.',
   path: '/',
 })
 
@@ -44,7 +44,6 @@ export default async function HomePage() {
       publisher: {
         '@type': 'Person',
         name: 'Vo Thien Hien',
-        alternateName: 'Vo Thien Hien',
         jobTitle: 'Managing Partner',
         worksFor: generateFirmJsonLd(),
       },

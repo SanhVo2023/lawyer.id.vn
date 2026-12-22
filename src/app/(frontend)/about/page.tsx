@@ -10,12 +10,12 @@ import ContactCTA from '@/components/ContactCTA'
 import Icon from '@/components/ui/Icon'
 import { generatePageMetadata, generateBreadcrumbJsonLd, generatePersonJsonLd } from '@/lib/metadata'
 import { IMAGES } from '@/lib/images'
-import { IDENTITY } from '@/data/identity'
+import { IDENTITY, HAS_SECOND_NAME } from '@/data/identity'
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'About Vo Thien Hien',
   description:
-    'Vo Thien Hien (Vo Thien Hien) — Managing Partner of Jurion & Partners since 2018. Vietnamese lawyer with over 20 years of practice representing foreign clients in Vietnam across civil litigation, corporate, family law, criminal defence, and arbitration.',
+    'Vo Thien Hien — Managing Partner of Jurion & Partners since 2018. Vietnamese lawyer with over 20 years of practice representing foreign clients in Vietnam across civil litigation, corporate, family law, criminal defence, and arbitration.',
   path: '/about',
 })
 
@@ -75,8 +75,8 @@ const recognition = [
     detail: 'Member of the AEA — cross-border working network with foreign law firms',
   },
   {
-    title: 'Speaker, regional legal forums',
-    detail: 'On Vietnamese investment law, dispute resolution, and cross-border practice',
+    title: 'Ho Chi Minh City Bar Association',
+    detail: 'Member',
   },
   {
     title: 'Local counsel for foreign law firms',
@@ -94,7 +94,7 @@ export default function AboutPage() {
       ...generatePersonJsonLd(),
       '@type': ['Person', 'Attorney', 'ProfilePage'],
       description:
-        'Vo Thien Hien (Vo Thien Hien) is the Managing Partner of Jurion & Partners since 2018, with over 20 years of legal practice in Vietnam representing foreign clients in civil litigation, corporate law, family law, criminal defence, and arbitration.',
+        'Vo Thien Hien is the Managing Partner of Jurion & Partners since 2018, with over 20 years of legal practice in Vietnam representing foreign clients in civil litigation, corporate law, family law, criminal defence, and arbitration.',
     },
   ]
 
@@ -140,9 +140,13 @@ export default function AboutPage() {
             <h1 className="mt-6 text-4xl font-bold leading-[1.05] text-white md:text-6xl lg:text-7xl">
               {IDENTITY.name}
             </h1>
-            <p className="mt-3 text-2xl md:text-3xl text-accent/85 font-[family-name:var(--font-heading)] italic">
-              {IDENTITY.vietnameseName}
-            </p>
+            {/* The second name line shows only when it differs from the first
+                (July had "Vo Thien Hien / Vo Thien Hien"; open owner decision B). */}
+            {HAS_SECOND_NAME && (
+              <p className="mt-3 text-2xl md:text-3xl text-accent/85 font-[family-name:var(--font-heading)] italic">
+                {IDENTITY.vietnameseName}
+              </p>
+            )}
             <p className="mt-2 text-sm text-white/60 font-[family-name:var(--font-inter)] uppercase tracking-[0.25em]">
               {IDENTITY.title} · {IDENTITY.firm}
             </p>
@@ -185,17 +189,20 @@ export default function AboutPage() {
               <div className="mt-6 h-[2px] w-20 bg-accent" />
 
               <div className="mt-10 prose prose-lg max-w-none text-text-secondary leading-relaxed space-y-6">
+                {/* Mr Hiển's own biography (review 17/5/2026, sheet 3 item 22), word for
+                    word; "Apolo Lawyers" written as the current firm name, and his name
+                    written once (the "also known as" alias is open owner decision B). */}
                 <p className="text-xl text-primary font-medium">
-                  Lawyer Vo Thien Hien, also known as Vo Thien Hien, is a Vietnamese lawyer
-                  with more than {IDENTITY.yearsExperience} years of legal practice
-                  experience in Vietnam, focusing on litigation, arbitration, dispute
-                  resolution and legal advisory work.
+                  Lawyer Vo Thien Hien is a Vietnamese lawyer with more than{' '}
+                  {IDENTITY.yearsExperience} years of legal practice experience in
+                  Vietnam, focusing on litigation, arbitration, dispute resolution and
+                  legal advisory work.
                 </p>
                 <p>
-                  He assists foreign clients, expatriates living in Vietnam,
-                  foreign-invested enterprises and overseas law firms that require
-                  reliable local counsel with a practical understanding of Vietnamese
-                  law, procedures and legal practice.
+                  He assists foreign clients, expatriates living in Vietnam, foreign
+                  invested enterprises and overseas law firms that require reliable local
+                  counsel with a practical understanding of Vietnamese law, procedures and
+                  legal practice.
                 </p>
                 <p>
                   Since {IDENTITY.managingPartnerSince}, Lawyer Vo Thien Hien has served
@@ -206,17 +213,38 @@ export default function AboutPage() {
                   criminal defence and arbitration.
                 </p>
                 <p>
-                  His practice serves clients from more than {IDENTITY.countriesServed}{' '}
-                  countries — including Fortune 500 companies, family-owned businesses,
-                  expatriate individuals and foreign law firms — through direct
-                  partner-level engagement supported by an English-speaking legal team
-                  responsive to cross-border working requirements.
+                  Throughout his legal career, Lawyer Vo Thien Hien has developed
+                  extensive experience in both court litigation and arbitration. He has
+                  been involved in more than 500 court cases, more than 100 arbitration
+                  matters and more than 300 advisory and dispute resolution matters. This
+                  practical experience allows him to approach each case not only from a
+                  legal perspective, but also through evidence strategy, procedural
+                  planning, negotiation and the enforceability of dispute resolution
+                  outcomes.
                 </p>
                 <p>
-                  Outside client work, he contributes to legal commentary and
-                  professional discussion on Vietnamese law, with the view that clear
-                  explanation of legal concepts is part of effective representation for
-                  international clients.
+                  He has assisted clients from more than {IDENTITY.countriesServed}{' '}
+                  countries, including Fortune 500 companies, foreign invested
+                  enterprises, family owned businesses, expatriate individuals and
+                  overseas law firms requiring coordinated legal support in Vietnam. This
+                  experience gives him a strong understanding of the differences in
+                  language, legal systems, business culture and service expectations
+                  between international clients and the Vietnamese legal environment.
+                </p>
+                <p>
+                  A key strength of Lawyer Vo Thien Hien&rsquo;s practice is his ability to
+                  combine litigation thinking, evidence assessment, risk analysis and case
+                  strategy. He focuses on helping clients understand their legal position,
+                  choose suitable options and protect their lawful rights and interests at
+                  each stage of the matter.
+                </p>
+                <p>
+                  In addition to client work, Lawyer Vo Thien Hien contributes to legal
+                  analysis on foreign investment, commercial disputes, litigation,
+                  arbitration and practical issues commonly faced by international clients
+                  doing business, working or resolving disputes in Vietnam. His objective
+                  is to help clients approach Vietnamese law with clarity, practicality and
+                  strategic direction.
                 </p>
               </div>
             </div>
@@ -345,10 +373,12 @@ export default function AboutPage() {
                   stage of a dispute, transaction or legal matter with realistic options.
                 </p>
                 <p>
-                  With more than {IDENTITY.yearsExperience} years of experience and a
-                  supporting English-speaking team, this is the gap the practice is
-                  designed to close — Vietnamese law, delivered with international
-                  fluency.
+                  With more than {IDENTITY.yearsExperience} years of experience in court
+                  litigation, arbitration, dispute resolution and legal advisory work, I
+                  understand both the Vietnamese legal environment and the expectations of
+                  international clients. My role is to bridge that gap, protect my
+                  clients&rsquo; lawful interests, and help them make informed decisions in
+                  Vietnam.
                 </p>
               </div>
             </div>
@@ -362,9 +392,8 @@ export default function AboutPage() {
           <Icon name="scales" className="mx-auto w-14 h-14 text-accent mb-6" />
           <blockquote>
             <p className="text-2xl md:text-3xl lg:text-4xl text-white leading-relaxed font-[family-name:var(--font-heading)] italic">
-              &ldquo;Foreign clients navigating Vietnam&apos;s legal system deserve counsel
-              that meets the standard of any major international jurisdiction. That is the
-              standard I hold myself to on every matter.&rdquo;
+              &ldquo;My practice is built on helping foreign clients understand
+              Vietnam&rsquo;s legal system in a clear, practical and strategic way.&rdquo;
             </p>
           </blockquote>
           <div className="mt-8 flex items-center justify-center gap-3">
@@ -411,9 +440,11 @@ export default function AboutPage() {
 
               <div className="mt-8 space-y-5 text-text-secondary leading-relaxed">
                 <p>
-                  The practice now serves clients from over twenty countries — Fortune
-                  500 multinationals, family-owned manufacturers, expatriate individuals,
-                  and foreign law firms seeking reliable Vietnamese counsel.
+                  Together with the English speaking legal team at {IDENTITY.firmShort},
+                  the practice has served clients from more than{' '}
+                  {IDENTITY.countriesServed} countries, including Fortune 500 companies,
+                  family owned businesses, expatriate individuals and foreign law firms
+                  seeking reliable local counsel in Vietnam.
                 </p>
                 <p>
                   Working internationally means more than speaking English well. It means
@@ -424,19 +455,19 @@ export default function AboutPage() {
                   procedure into terms that make sense to each.
                 </p>
                 <p>
-                  It also means being directly available. International matters do not
-                  wait for office hours. WhatsApp, email, video calls — communication
-                  is arranged through whatever channel works for the client&apos;s
-                  context, with the support of an English-speaking team.
+                  For cross border matters, communication can be arranged by email, video
+                  call and messaging applications to accommodate different time zones
+                  where appropriate. Client communication is supported by an English
+                  speaking legal team.
                 </p>
               </div>
 
               <div className="mt-10 grid grid-cols-2 gap-4">
                 {[
-                  { label: 'Active jurisdictions', value: 'VIAC · SIAC · ICC' },
+                  { label: 'Experience with', value: 'VIAC · SIAC · ICC' },
                   { label: 'Network reach', value: '20+ countries' },
                   { label: 'Working languages', value: 'EN · VI' },
-                  { label: 'Response time', value: '< 24 hours' },
+                  { label: 'Based in', value: 'Ho Chi Minh City' },
                 ].map((item) => (
                   <div key={item.label} className="rounded-sm border border-border bg-surface p-4">
                     <div className="text-xs uppercase tracking-[0.15em] text-text-secondary font-[family-name:var(--font-inter)]">
@@ -478,22 +509,20 @@ export default function AboutPage() {
                 Beyond the Courtroom
               </span>
               <h2 className="mt-6 text-3xl md:text-4xl font-bold text-primary leading-tight">
-                Speaking, writing, and contribution
+                Legal analysis and contribution
               </h2>
               <div className="mt-6 h-[2px] w-20 bg-accent" />
 
               <div className="mt-8 space-y-5 text-text-secondary leading-relaxed">
                 <p>
-                  Beyond client engagements, the practice contributes to legal
-                  commentary on Vietnamese investment law, dispute resolution, and the
-                  practical realities of cross-border practice — through written
-                  publications and speaking engagements at regional legal forums.
+                  Beyond client engagements, the practice contributes to legal analysis
+                  on foreign investment, commercial disputes, litigation, arbitration and
+                  practical issues commonly faced by international clients doing
+                  business, working or resolving disputes in Vietnam.
                 </p>
                 <p>
-                  Mentorship is part of the work too. Junior attorneys at the firm
-                  receive direct supervision and structured training, and pro-bono
-                  contributions support access-to-justice initiatives that reach
-                  clients beyond the firm&apos;s usual mandate.
+                  Mentorship is part of the work too. Junior lawyers at the firm receive
+                  direct supervision and structured training.
                 </p>
                 <p>
                   The view is that the law is a profession of teaching as much as
@@ -642,10 +671,10 @@ export default function AboutPage() {
                 </p>
                 <p>
                   Knowing this city is not optional for a lawyer serving international
-                  clients here. Working relationships with court administrators and local
-                  government departments, and networks of trusted notaries, translators,
-                  and accountants — all of it is what turns substantive legal advice into
-                  actual outcomes for clients.
+                  clients here. Familiarity with court procedure and local administrative
+                  practice, and networks of trusted notaries, translators, and
+                  accountants — all of it is what turns substantive legal advice into
+                  practical steps for clients.
                 </p>
                 <p>
                   He is, fundamentally, a Vietnamese lawyer — practising in Vietnam, in

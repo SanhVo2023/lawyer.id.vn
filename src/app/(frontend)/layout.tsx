@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: '%s | Vo Thien Hien - Vietnamese Lawyer for International Clients',
   },
   description:
-    'Vo Thien Hien (Vo Thien Hien) — Managing Partner of Jurion & Partners since 2018. Vietnamese lawyer with over 20 years of practice serving foreign clients, expatriates, and international businesses in civil litigation, corporate law, family law, criminal defence, and arbitration.',
+    'Vo Thien Hien — Managing Partner of Jurion & Partners since 2018. Vietnamese lawyer with over 20 years of practice serving foreign clients, expatriates, and international businesses in civil litigation, corporate law, family law, criminal defence, and arbitration.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://lawyer.id.vn'),
   // Jurion & Partners icon set (official file 02), served from public/. The only icon set.
   icons: {
