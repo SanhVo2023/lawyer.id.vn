@@ -156,13 +156,13 @@ export default function HeroSection() {
             transition={{ duration: 0.7, delay: 1.0 }}
             className="mt-10 flex flex-wrap gap-6 sm:gap-8"
           >
-            {/* Only figures Mr Hiển supplied himself (Round 2 feedback: 20+
-                years; his bio: clients from 20+ countries). July's "500+ Cases
-                Handled" had no source and was removed under the owner's
-                no-invented-figures rule (23/12/2026 audit). */}
+            {/* July's three figures, all Mr Hiển's own (Round 2 feedback: 20+
+                years; his bio: clients from 20+ countries and "more than 500
+                court cases"; see docs/phase-1-review-audit.md). */}
             {[
               { value: '20+', label: 'Years Experience' },
               { value: '20+', label: 'Countries Served' },
+              { value: '500+', label: 'Cases Handled' },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}

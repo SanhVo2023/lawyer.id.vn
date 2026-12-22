@@ -4,16 +4,16 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import StatCounter from '@/components/ui/StatCounter'
 
-// 20+ years and 20+ countries are Mr Hiển's own figures (Round 2 feedback and
-// his bio). July's "500+ Cases Handled" and "100+ International Matters" had no
-// source and were replaced (23/12/2026 audit, owner's no-invented-figures rule)
-// by two facts the site itself shows: its eight practice areas and the two
-// offices of Jurion & Partners.
+// Only Mr Hiển's own figures: 20+ years (Round 2 feedback), clients from 20+
+// countries, and "more than 500 court cases, more than 100 arbitration matters"
+// from the biography he supplied (docs/phase-1-review-audit.md, vth items 19/22).
+// July's "100+ International Matters" is relabelled to his "Arbitration Matters"
+// (23/12/2026 audit, owner's no-invented-figures rule).
 const stats = [
   { value: 20, label: 'Years of Experience', suffix: '+' },
   { value: 20, label: 'Countries Served', suffix: '+' },
-  { value: 8, label: 'Practice Areas', suffix: '' },
-  { value: 2, label: 'Offices', suffix: '' },
+  { value: 500, label: 'Cases Handled', suffix: '+' },
+  { value: 100, label: 'Arbitration Matters', suffix: '+' },
 ]
 
 export default function TrustIndicators() {
