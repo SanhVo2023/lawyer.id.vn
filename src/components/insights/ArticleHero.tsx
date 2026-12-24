@@ -75,6 +75,14 @@ export default function ArticleHero({
           <p className="mt-8 text-sm text-white/50 font-[family-name:var(--font-inter)]">
             {author ? `By ${author} · ` : ''}{formatDate(date)}
           </p>
+          {/* Editorial team email, per the 22/11/2026 brief (R55). */}
+          {author && /editorial/i.test(author) ? (
+            <p className="mt-2 text-sm text-white/50 font-[family-name:var(--font-inter)]">
+              <a href="mailto:editorial@jurionpartners.com" className="transition-colors hover:text-accent">
+                editorial@jurionpartners.com
+              </a>
+            </p>
+          ) : null}
         </div>
       </div>
     </section>

@@ -39,15 +39,13 @@ export default function Header() {
           <div className="flex items-center justify-between py-5">
             {/* Logo */}
             <Link href="/" className="group flex items-center gap-3 lg:gap-2.5 xl:gap-3">
-              {/* Official Jurion & Partners logo: file 06 (transparent; crop and
-                  scale only), the header logo for all sites under the 24/11/2026
-                  brand standard. */}
+              {/* Official Jurion & Partners logo for dark grounds (24/12/2026): the 01/04/05 artwork as a transparent web file, taken from jurion.com.vn's own web logo (its footer logo file, the same artwork as its dark header) (Mr Hiển, 22/11: "Bố trí logo tương tự website jurion.com.vn"; 01 navy, 04 black, 05 light navy). Margin trimmed only. The header is always on navy (transparent over the hero, navy when scrolled). */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/asset/jurion/jurion-logo-transparent.webp"
+                src="/asset/jurion/jurion-logo-dark.webp"
                 alt="Jurion & Partners"
-                width={720}
-                height={184}
+                width={932}
+                height={233}
                 className="h-6 w-auto shrink-0 sm:h-7 lg:h-6 xl:h-7"
               />
               {/* The name stays visible at every width. Between 1024 and 1279px
